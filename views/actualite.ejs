@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualités & Ressources - Guinovo Energy | Innovations Énergétiques</title>
+    <meta name="description" content="Suivez les dernières actualités, innovations et insights de Guinovo Energy dans le domaine de l'énergie intelligente en Guinée et en Afrique.">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* ===== VARIABLES CSS ===== */
+        :root {
+            --green-energy: #1B6A31;
+            --blue-trust: #276DB1;
+            --yellow-accent: #EBC90F;
+            --gray-tech: #8D8E8D;
+            --white: #FFFFFF;
+            --light-gray: #F8F9FA;
+            --dark: #333333;
+            --shadow-light: 0 2px 10px rgba(0,0,0,0.1);
+            --shadow-medium: 0 10px 30px rgba(0,0,0,0.15);
+            --shadow-heavy: 0 20px 40px rgba(0,0,0,0.2);
+            --border-radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 20px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translate3d(-30px, 0, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translate3d(30px, 0, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* ===== UTILITAIRES ===== */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-light);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header.scrolled {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+            position: relative;
+        }
+
+        /* Logo */
+        .logo-container {
+            flex-shrink: 0;
+            z-index: 1001;
+        }
+
+        .logo-svg {
+            height: 45px;
+            width: auto;
+            transition: var(--transition);
+        }
+
+        .logo-svg:hover {
+            transform: scale(1.05);
+        }
+
+        /* Navigation Desktop */
+        .nav-menu {
+            display: none;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-menu li {
+            margin: 0;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 10px 16px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 15px;
+            border-radius: 6px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a:focus,
+        .nav-menu a.active {
+            color: var(--green-energy);
+            background-color: rgba(27, 106, 49, 0.08);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--green-energy);
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a:focus::after,
+        .nav-menu a.active::after {
+            width: 80%;
+        }
+
+        /* Menu Mobile */
+        .mobile-menu-btn {
+            display: flex;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 6px;
+            transition: var(--transition);
+            z-index: 1001;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: var(--dark);
+            margin: 3px 0;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-btn:hover span {
+            background-color: var(--green-energy);
+        }
+
+        .mobile-menu-btn.active span:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+
+        .mobile-menu-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-btn.active span:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            max-height: calc(100vh - 70px);
+            background-color: var(--white);
+            box-shadow: var(--shadow-heavy);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px);
+            transition: all 0.3s ease-in-out;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .mobile-menu-content {
+            padding: 20px;
+        }
+
+        .mobile-nav-menu {
+            list-style: none;
+            margin: 0 0 30px 0;
+            padding: 0;
+        }
+
+        .mobile-nav-menu li {
+            margin-bottom: 4px;
+        }
+
+        .mobile-nav-menu a {
+            display: block;
+            padding: 16px 20px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 16px;
+            border-radius: 8px;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+
+        .mobile-nav-menu a:hover,
+        .mobile-nav-menu a:focus,
+        .mobile-nav-menu a.active {
+            color: var(--green-energy);
+            background-color: rgba(27, 106, 49, 0.08);
+            border-left-color: var(--green-energy);
+        }
+
+        .desktop-language {
+            display: none;
+            gap: 8px;
+        }
+
+        .mobile-language {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .lang-btn {
+            padding: 10px 16px;
+            border: 1px solid var(--gray-tech);
+            background: transparent;
+            color: var(--gray-tech);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .lang-btn.active,
+        .lang-btn:hover {
+            background: var(--green-energy);
+            color: var(--white);
+            border-color: var(--green-energy);
+        }
+
+        /* ===== PAGE HERO ===== */
+        .page-hero {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, var(--blue-trust) 0%, var(--green-energy) 100%);
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(235, 201, 15, 0.1) 0%, transparent 50%);
+            animation: float 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .page-hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-hero h1 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .page-hero p {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            animation: slideInLeft 0.8s ease-out 0.2s both;
+        }
+
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb {
+            padding: 20px 0;
+            background: var(--light-gray);
+            border-bottom: 1px solid #eee;
+        }
+
+        .breadcrumb-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            flex-wrap: wrap;
+        }
+
+        .breadcrumb-nav a {
+            color: var(--gray-tech);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .breadcrumb-nav a:hover {
+            color: var(--green-energy);
+        }
+
+        .breadcrumb-nav .current {
+            color: var(--green-energy);
+            font-weight: 500;
+        }
+
+        .breadcrumb-separator {
+            color: var(--gray-tech);
+            font-size: 12px;
+        }
+
+        /* ===== FILTRES ===== */
+        .filters-section {
+            padding: 40px 0;
+            background: var(--white);
+            border-bottom: 1px solid #eee;
+        }
+
+        .filters-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filters-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 10px 20px;
+            border: 2px solid #eee;
+            background: transparent;
+            color: var(--gray-tech);
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .filter-tab:hover,
+        .filter-tab.active {
+            background: var(--green-energy);
+            color: var(--white);
+            border-color: var(--green-energy);
+        }
+
+        .search-box {
+            position: relative;
+            min-width: 250px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 25px;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--green-energy);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 35px;
+            height: 35px;
+            background: var(--green-energy);
+            border: none;
+            border-radius: 50%;
+            color: var(--white);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-btn:hover {
+            background: var(--blue-trust);
+        }
+
+        /* ===== ARTICLES GRID ===== */
+        .articles-section {
+            padding: 60px 0;
+            background: var(--light-gray);
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .article-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .article-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .article-image {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--green-energy), var(--blue-trust));
+        }
+
+        .article-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            z-index: 1;
+        }
+
+        .article-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .article-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--yellow-accent);
+            color: var(--dark);
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 3;
+        }
+
+        .article-content {
+            padding: 25px;
+        }
+
+        .article-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: var(--gray-tech);
+        }
+
+        .article-meta i {
+            color: var(--green-energy);
+        }
+
+        .article-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .article-title a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .article-title a:hover {
+            color: var(--green-energy);
+        }
+
+        .article-excerpt {
+            color: var(--gray-tech);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--green-energy);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .read-more:hover {
+            color: var(--blue-trust);
+        }
+
+        .read-more i {
+            transition: var(--transition);
+        }
+
+        .read-more:hover i {
+            transform: translateX(3px);
+        }
+
+        /* ===== ARTICLES SPÉCIAUX ===== */
+        .featured-article {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            min-height: 400px;
+        }
+
+        .featured-article .article-image {
+            height: 100%;
+        }
+
+        .featured-article .article-content {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-article .article-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .featured-article .article-excerpt {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+
+        /* ===== NEWSLETTER ===== */
+        .newsletter-section {
+            background: var(--white);
+            padding: 60px 0;
+        }
+
+        .newsletter-container {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--green-energy), var(--blue-trust));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 2rem;
+            color: var(--white);
+        }
+
+        .newsletter-container h2 {
+            font-size: 2rem;
+            color: var(--green-energy);
+            margin-bottom: 15px;
+        }
+
+        .newsletter-container p {
+            color: var(--gray-tech);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--green-energy);
+        }
+
+        .newsletter-btn {
+            padding: 15px 25px;
+            background: var(--green-energy);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .newsletter-btn:hover {
+            background: var(--blue-trust);
+        }
+
+        /* ===== PAGINATION ===== */
+        .pagination-section {
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .pagination {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pagination a,
+        .pagination span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            color: var(--gray-tech);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .pagination a:hover,
+        .pagination .current {
+            background: var(--green-energy);
+            color: var(--white);
+            border-color: var(--green-energy);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--yellow-accent);
+            margin-bottom: 20px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            line-height: 1.8;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--yellow-accent);
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: var(--green-energy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--yellow-accent);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #555;
+            padding-top: 30px;
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* ===== WHATSAPP BUTTON ===== */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--white);
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: var(--transition);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            animation: none;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 767px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .page-hero {
+                padding: 100px 0 60px;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .desktop-language {
+                display: none;
+            }
+
+            .filters-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                min-width: auto;
+            }
+
+            .articles-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .featured-article {
+                grid-template-columns: 1fr;
+                grid-column: 1;
+            }
+
+            .featured-article .article-content {
+                padding: 25px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                max-width: none;
+            }
+
+            .whatsapp-btn {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .nav-container {
+                height: 80px;
+            }
+
+            .mobile-menu-btn {
+                display: none;
+            }
+
+            .nav-menu {
+                display: flex;
+            }
+
+            .desktop-language {
+                display: flex;
+            }
+
+            .page-hero {
+                padding: 140px 0 100px;
+            }
+
+            .articles-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 992px) {
+            .articles-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .container {
+                padding: 0 30px;
+            }
+        }
+
+        /* Animation classes */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Message d'erreur */
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        /* Transition d'apparition des articles */
+        .article-card {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Style pour aucun résultat */
+        .no-results {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 40px;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+        }
+        
+        .no-results i {
+            font-size: 4rem;
+            color: var(--gray-tech);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav-container">
+                <!-- Logo -->
+                <div class="logo-container">
+                    <a href="/">
+                        <svg class="logo-svg" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+                            <g>
+                                <circle cx="25" cy="30" r="20" fill="#1B6A31"/>
+                                <path d="M15 25 L35 25 L35 30 L20 30" fill="white"/>
+                                <circle cx="50" cy="30" r="20" fill="#276DB1"/>
+                                <path d="M40 20 L60 20 L60 25 L45 25 L45 35 L60 35 L60 40 L40 40 Z" fill="white"/>
+                                <path d="M50 25 L55 25 L55 35" stroke="#EBC90F" stroke-width="2" fill="none"/>
+                            </g>
+                            <text x="80" y="25" font-family="Montserrat" font-size="16" font-weight="400" fill="#8D8E8D">Guinovo</text>
+                            <text x="80" y="45" font-family="Montserrat" font-size="16" font-weight="600" fill="#EBC90F">energy</text>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Navigation Desktop -->
+                <ul class="nav-menu">
+                    <li><a href="/">Accueil</a></li>
+                    <li><a href="/apropos">À propos</a></li>
+                    <li><a href="/solution">Solutions</a></li>
+                    <li><a href="/projets">Projets</a></li>
+                    <li><a href="/actualite" class="active">Actualités</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+
+                <!-- Sélecteur de langue Desktop -->
+                <div class="desktop-language">
+                    <a href="/fr/actualite" class="lang-btn active">FR</a>
+                    <a href="/en/news" class="lang-btn">EN</a>
+                </div>
+
+                <!-- Menu Mobile Button -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu de navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <ul class="mobile-nav-menu">
+                <li><a href="/">Accueil</a></li>
+                <li><a href="/apropos">À propos</a></li>
+                <li><a href="/solution">Solutions</a></li>
+                <li><a href="/projets">Projets</a></li>
+                <li><a href="/actualite" class="active">Actualités</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+            <div class="mobile-language">
+                <a href="/fr/actualite" class="lang-btn active">FR</a>
+                <a href="/en/news" class="lang-btn">EN</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content">
+                <h1>Actualités & Ressources</h1>
+                <p>
+                    Découvrez les dernières innovations, analyses et perspectives 
+                    de Guinovo Energy dans le secteur énergétique en Guinée et en Afrique
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb">
+        <div class="container">
+            <nav class="breadcrumb-nav" aria-label="Fil d'ariane">
+                <a href="/">Accueil</a>
+                <span class="breadcrumb-separator"><i class="fas fa-chevron-right"></i></span>
+                <span class="current">Actualités</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Filtres -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-container">
+                <div class="filters-tabs" id="filterTabs">
+                    <a href="#" class="filter-tab active" data-category="all">Tous</a>
+                    <a href="#" class="filter-tab" data-category="innovation">Innovations</a>
+                    <a href="#" class="filter-tab" data-category="projet">Projets</a>
+                    <a href="#" class="filter-tab" data-category="actualite">Actualités</a>
+                    <a href="#" class="filter-tab" data-category="partenariat">Partenariats</a>
+                    <a href="#" class="filter-tab" data-category="evenement">Événements</a>
+                </div>
+                <div class="search-box">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Rechercher un article...">
+                    <button class="search-btn" aria-label="Rechercher">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Articles -->
+    <section class="articles-section" id="articlesSection">
+        <div class="container">
+            <% if (locals.error) { %>
+                <div class="error-message">
+                    <%= error %>
+                </div>
+            <% } %>
+
+            <div class="articles-grid" id="articlesGrid">
+                <% if(locals.actualites && actualites.length > 0) { %>
+                    <% actualites.forEach((actualite, index) => { %>
+                        <article class="article-card animate-on-scroll" data-category="<%= actualite.categorie || 'actualite' %>" style="display: <%= index < 9 ? 'block' : 'none' %>">
+                            <div class="article-image">
+                                <% if(actualite.image_principale) { %>
+                                    <img src="../assets/image/articles/<%= actualite.image_principale %>" alt="<%= actualite.titre %>" style="width: 100%; height: 100%; object-fit: cover;">
+                                <% } else { %>
+                                    <div class="article-placeholder">
+                                        <% 
+                                        let icone = 'fas fa-newspaper';
+                                        if(actualite.categorie) {
+                                            if(actualite.categorie.toLowerCase().includes('innovation')) icone = 'fas fa-lightbulb';
+                                            else if(actualite.categorie.toLowerCase().includes('projet')) icone = 'fas fa-solar-panel';
+                                            else if(actualite.categorie.toLowerCase() === 'actualite') icone = 'fas fa-newspaper';
+                                            else if(actualite.categorie.toLowerCase().includes('partenariat')) icone = 'fas fa-handshake';
+                                            else if(actualite.categorie.toLowerCase().includes('evenement')) icone = 'fas fa-calendar-check';
+                                        }
+                                        %>
+                                        <i class="<%= icone %>"></i>
+                                    </div>
+                                <% } %>
+                                <span class="article-category"><%= actualite.categorie || 'Actualité' %></span>
+                            </div>
+                            <div class="article-content">
+                                <div class="article-meta">
+                                    <span><i class="fas fa-calendar-alt"></i> 
+                                        <% if(actualite.date_publication) { %>
+                                            <%= new Date(actualite.date_publication).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) %>
+                                        <% } else { %>
+                                            <%= new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) %>
+                                        <% } %>
+                                    </span>
+                                    <% if(actualite.auteur) { %>
+                                        <span><i class="fas fa-user"></i> <%= actualite.auteur %></span>
+                                    <% } %>
+                                    <% if(actualite.tempsDeLecture) { %>
+                                        <span><i class="fas fa-clock"></i> <%= actualite.tempsDeLecture %> min</span>
+                                    <% } %>
+                                </div>
+                                <h3 class="article-title">
+                                    <a href="/actualite/<%= actualite.id %>"><%= actualite.titre %></a>
+                                </h3>
+                                <p class="article-excerpt">
+                                    <% if(actualite.extrait) { %>
+                                        <%= actualite.extrait %>
+                                    <% } else if(actualite.contenu) { %>
+                                        <%= actualite.contenu.replace(/<[^>]*>/g, '').substring(0, 150) %>...
+                                    <% } else { %>
+                                        Description non disponible
+                                    <% } %>
+                                </p>
+                                <a href="/actualite/<%= actualite.id %>" class="read-more">
+                                    Lire plus <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </article>
+                    <% }); %>
+                <% } else { %>
+                    <!-- Aucun article -->
+                    <div class="no-results">
+                        <i class="fas fa-newspaper"></i>
+                        <h2>Aucun article disponible pour le moment</h2>
+                        <p>Veuillez revenir plus tard pour découvrir nos dernières actualités.</p>
+                    </div>
+                <% } %>
+                
+                <!-- Message "Aucun résultat" pour la recherche -->
+                <div class="no-results" id="noSearchResults" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <h2>Aucun résultat trouvé</h2>
+                    <p>Essayez d'autres termes de recherche ou consultez toutes nos actualités.</p>
+                    <button id="resetSearch" class="newsletter-btn" style="margin-top: 20px;">Voir toutes les actualités</button>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-section">
+                <div class="pagination" id="pagination">
+                    <!-- La pagination sera générée par JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-container">
+                <div class="newsletter-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h2>Restez informés</h2>
+                <p>
+                    Abonnez-vous à notre newsletter pour recevoir les dernières actualités, 
+                    innovations et insights du secteur énergétique directement dans votre boîte mail.
+                </p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" name="email" class="newsletter-input" placeholder="Votre adresse email" required>
+                    <button type="submit" class="newsletter-btn">S'abonner</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Guinovo Energy</h3>
+                    <p>Leader des solutions énergétiques intelligentes en Guinée, nous révolutionnons la gestion de l'électricité avec innovation et fiabilité.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Liens rapides</h3>
+                    <ul>
+                        <li><a href="/">Accueil</a></li>
+                        <li><a href="/apropos">À propos</a></li>
+                        <li><a href="/solution">Solutions</a></li>
+                        <li><a href="/projets">Projets</a></li>
+                        <li><a href="/actualite">Actualités</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Kaloum, Conakry, Guinée</p>
+                    <p><i class="fas fa-phone"></i> +224 621 00 00 00</p>
+                    <p><i class="fas fa-envelope"></i> contact@guinovoenergy.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Légal</h3>
+                    <ul>
+                        <li><a href="#">Mentions légales</a></li>
+                        <li><a href="#">Politique de confidentialité</a></li>
+                        <li><a href="#">Conditions générales</a></li>
+                        <li><a href="#">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <%= new Date().getFullYear() %> Guinovo Energy. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/224621000000" class="whatsapp-btn" aria-label="Nous contacter par WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configuration de la pagination
+            const paginationState = {
+                currentPage: 1,
+                itemsPerPage: 9,  // 1 featured + 8 articles standards
+                totalItems: <%= locals.actualites ? actualites.length : 0 %>,
+                
+                get totalPages() {
+                    return Math.ceil(this.totalItems / this.itemsPerPage);
+                },
+                
+                activeCategory: 'all',
+                searchTerm: '',
+                filteredArticles: []
+            };
+            
+            // Éléments du DOM
+            const articlesGrid = document.getElementById('articlesGrid');
+            const paginationContainer = document.getElementById('pagination');
+            const filterTabs = document.querySelectorAll('#filterTabs .filter-tab');
+            const searchInput = document.getElementById('searchInput');
+            const noSearchResults = document.getElementById('noSearchResults');
+            const resetSearchBtn = document.getElementById('resetSearch');
+            const allArticles = Array.from(document.querySelectorAll('.article-card'));
+            
+            // Mobile menu
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+            
+            // Gestion du menu mobile
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            }
+            
+            if (mobileMenuOverlay) {
+                mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+            }
+            
+            function toggleMobileMenu() {
+                mobileMenuBtn.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+                mobileMenuOverlay.classList.toggle('active');
+                document.body.style.overflow = mobileMenuBtn.classList.contains('active') ? 'hidden' : '';
+            }
+            
+            function closeMobileMenu() {
+                mobileMenuBtn.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                mobileMenuOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            
+            // Header sticky au scroll
+            window.addEventListener('scroll', function() {
+                const header = document.getElementById('header');
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+            
+            // Initialiser la pagination
+            initPagination();
+            
+            // Filtres de catégorie
+            filterTabs.forEach(tab => {
+                tab.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const category = this.getAttribute('data-category');
+                    
+                    // Mettre à jour l'état actif
+                    filterTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    paginationState.activeCategory = category;
+                    paginationState.currentPage = 1; // Retour à la première page
+                    
+                    applyFilters();
+                });
+            });
+            
+            // Recherche
+            searchInput.addEventListener('input', debounce(handleSearch, 300));
+            
+            if (resetSearchBtn) {
+                resetSearchBtn.addEventListener('click', resetSearch);
+            }
+            
+            // Fonction d'initialisation de la pagination
+            function initPagination() {
+                allArticles.forEach((article, index) => {
+                    // Ajouter l'article aux articles filtrés initialement
+                    paginationState.filteredArticles.push(article);
+                    
+                    // Si c'est le premier article, ajouter la classe featured
+                    if (index === 0) {
+                        article.classList.add('featured-article');
+                    }
+                });
+                
+                // Afficher la première page
+                updateDisplayedArticles();
+                
+                // Générer les contrôles de pagination
+                updatePagination();
+            }
+            
+            // Fonction pour mettre à jour les articles affichés
+            function updateDisplayedArticles() {
+                const startIndex = (paginationState.currentPage - 1) * paginationState.itemsPerPage;
+                const endIndex = Math.min(startIndex + paginationState.itemsPerPage, paginationState.filteredArticles.length);
+                
+                // Masquer tous les articles
+                allArticles.forEach(article => {
+                    article.style.display = 'none';
+                    article.classList.remove('featured-article');
+                });
+                
+                // Aucun résultat de recherche
+                if (paginationState.filteredArticles.length === 0) {
+                    noSearchResults.style.display = 'block';
+                    paginationContainer.style.display = 'none';
+                    return;
+                } else {
+                    noSearchResults.style.display = 'none';
+                    paginationContainer.style.display = 'inline-flex';
+                }
+                
+                // Afficher les articles pour la page courante
+                for (let i = startIndex; i < endIndex; i++) {
+                    const article = paginationState.filteredArticles[i];
+                    
+                    // Le premier article de la première page est featured
+                    if (paginationState.currentPage === 1 && i === startIndex) {
+                        article.classList.add('featured-article');
+                        article.style.display = 'grid';
+                    } else {
+                        article.style.display = 'block';
+                    }
+                    
+                    // Animation d'apparition
+                    setTimeout(() => {
+                        article.classList.add('animated');
+                    }, 50 * (i - startIndex));
+                }
+                
+                // Mettre à jour le total d'articles
+                paginationState.totalItems = paginationState.filteredArticles.length;
+            }
+            
+            // Fonction pour mettre à jour la pagination
+            function updatePagination() {
+                if (!paginationContainer) return;
+                
+                paginationContainer.innerHTML = '';
+                
+                // Si pas d'articles ou une seule page, ne pas afficher la pagination
+                if (paginationState.totalItems === 0 || paginationState.totalPages <= 1) {
+                    paginationContainer.style.display = 'none';
+                    return;
+                } else {
+                    paginationContainer.style.display = 'inline-flex';
+                }
+                
+                // Bouton page précédente
+                if (paginationState.currentPage > 1) {
+                    const prevButton = document.createElement('a');
+                    prevButton.innerHTML = '<i class="fas fa-chevron-left"></i>';
+                    prevButton.setAttribute('aria-label', 'Page précédente');
+                    prevButton.addEventListener('click', () => goToPage(paginationState.currentPage - 1));
+                    paginationContainer.appendChild(prevButton);
+                }
+                
+                // Pages numérotées
+                let startPage = Math.max(1, paginationState.currentPage - 2);
+                let endPage = Math.min(paginationState.totalPages, startPage + 4);
+                
+                if (endPage - startPage < 4 && paginationState.totalPages > 5) {
+                    startPage = Math.max(1, endPage - 4);
+                }
+                
+                for (let i = startPage; i <= endPage; i++) {
+                    const pageLink = document.createElement('a');
+                    pageLink.textContent = i.toString();
+                    
+                    if (i === paginationState.currentPage) {
+                        pageLink.classList.add('current');
+                    }
+                    
+                    pageLink.addEventListener('click', () => goToPage(i));
+                    paginationContainer.appendChild(pageLink);
+                }
+                
+                // Points de suspension et dernière page
+                if (endPage < paginationState.totalPages) {
+                    const ellipsis = document.createElement('span');
+                    ellipsis.textContent = '...';
+                    paginationContainer.appendChild(ellipsis);
+                    
+                    const lastPage = document.createElement('a');
+                    lastPage.textContent = paginationState.totalPages.toString();
+                    lastPage.addEventListener('click', () => goToPage(paginationState.totalPages));
+                    paginationContainer.appendChild(lastPage);
+                }
+                
+                // Bouton page suivante
+                if (paginationState.currentPage < paginationState.totalPages) {
+                    const nextButton = document.createElement('a');
+                    nextButton.innerHTML = '<i class="fas fa-chevron-right"></i>';
+                    nextButton.setAttribute('aria-label', 'Page suivante');
+                    nextButton.addEventListener('click', () => goToPage(paginationState.currentPage + 1));
+                    paginationContainer.appendChild(nextButton);
+                }
+            }
+            
+            // Fonction pour changer de page
+            function goToPage(pageNumber) {
+                if (pageNumber < 1 || pageNumber > paginationState.totalPages) {
+                    return;
+                }
+                
+                paginationState.currentPage = pageNumber;
+                
+                // Mettre à jour l'affichage
+                updateDisplayedArticles();
+                updatePagination();
+                
+                // Défilement fluide vers le haut de la section des articles
+                document.getElementById('articlesSection').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+            
+            // Fonction pour appliquer les filtres (catégorie + recherche)
+            function applyFilters() {
+                // Réinitialiser les articles filtrés
+                paginationState.filteredArticles = [];
+                
+                // Filtrer les articles
+                allArticles.forEach(article => {
+                    const articleCategory = article.getAttribute('data-category').toLowerCase();
+                    const articleTitle = article.querySelector('.article-title').textContent.toLowerCase();
+                    const articleExcerpt = article.querySelector('.article-excerpt').textContent.toLowerCase();
+                    
+                    // Vérifier la catégorie
+                    const categoryMatch = 
+                        paginationState.activeCategory === 'all' ||
+                        articleCategory.includes(paginationState.activeCategory.toLowerCase());
+                    
+                    // Vérifier le terme de recherche
+                    const searchMatch = 
+                        paginationState.searchTerm === '' ||
+                        articleTitle.includes(paginationState.searchTerm) ||
+                        articleExcerpt.includes(paginationState.searchTerm);
+                    
+                    // Ajouter si les deux conditions sont remplies
+                    if (categoryMatch && searchMatch) {
+                        paginationState.filteredArticles.push(article);
+                    }
+                });
+                
+                // Mettre à jour l'affichage
+                updateDisplayedArticles();
+                updatePagination();
+            }
+            
+            // Fonction pour gérer la recherche
+            function handleSearch() {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                paginationState.searchTerm = searchTerm;
+                paginationState.currentPage = 1; // Retour à la première page
+                
+                applyFilters();
+            }
+            
+            // Fonction pour réinitialiser la recherche
+            function resetSearch() {
+                searchInput.value = '';
+                paginationState.searchTerm = '';
+                paginationState.currentPage = 1;
+                
+                // Réinitialiser les filtres de catégorie
+                filterTabs.forEach(tab => {
+                    if (tab.getAttribute('data-category') === 'all') {
+                        tab.classList.add('active');
+                    } else {
+                        tab.classList.remove('active');
+                    }
+                });
+                paginationState.activeCategory = 'all';
+                
+                applyFilters();
+            }
+            
+            // Fonction pour retarder l'exécution (debounce)
+            function debounce(func, delay) {
+                let timeout;
+                return function() {
+                    const context = this;
+                    const args = arguments;
+                    clearTimeout(timeout);
+                    timeout = setTimeout(() => {
+                        func.apply(context, args);
+                    }, delay);
+                };
+            }
+            
+            // Animations au scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Gestion du formulaire newsletter
+            const newsletterForm = document.getElementById('newsletterForm');
+            
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const email = this.querySelector('.newsletter-input').value;
+                    
+                    if (validateEmail(email)) {
+                        // Simulation d'envoi du formulaire
+                        const btn = this.querySelector('.newsletter-btn');
+                        const originalText = btn.textContent;
+                        
+                        btn.textContent = 'Envoi...';
+                        btn.disabled = true;
+                        
+                        // Simuler une requête AJAX
+                        setTimeout(() => {
+                            btn.textContent = 'Inscrit !';
+                            btn.style.background = '#1B6A31';
+                            
+                            setTimeout(() => {
+                                btn.textContent = originalText;
+                                btn.style.background = '';
+                                btn.disabled = false;
+                                newsletterForm.reset();
+                            }, 2000);
+                        }, 1000);
+                    } else {
+                        alert('Veuillez entrer une adresse email valide.');
+                    }
+                });
+            }
+            
+            // Validation email simple
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+        });
+    </script>
+</body>
+</html>

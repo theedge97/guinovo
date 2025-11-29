@@ -1,0 +1,392 @@
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Guinovo Energy</h3>
+                    <p>Leader des solutions énergétiques intelligentes en Guinée, nous révolutionnons la gestion de l'électricité avec innovation et fiabilité.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Nos Solutions</h3>
+                    <p><a href="#solutions">Compteurs Intelligents</a></p>
+                    <p><a href="#solutions">Mini-Centrales</a></p>
+                    <p><a href="#solutions">Distribution & Négoce</a></p>
+                    <p><a href="#solutions">Services d'Ingénierie</a></p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Entreprise</h3>
+                    <p><a href="#a-propos">À propos</a></p>
+                    <p><a href="#projets">Nos projets</a></p>
+                    <p><a href="#actualites">Actualités</a></p>
+                    <p><a href="#contact">Contact</a></p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Conakry, Guinée</p>
+                    <p><i class="fas fa-phone"></i> +224 123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> contact@guinovo-energy.com</p>
+                    <p><i class="fab fa-whatsapp"></i> WhatsApp Business</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Guinovo Energy. Tous droits réservés. | <a href="#">Mentions légales</a> | <a href="#">Politique de confidentialité</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/+224123456789" class="whatsapp-btn" target="_blank" aria-label="Contactez-nous sur WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // Configuration et variables globales
+        const CONFIG = {
+            breakpoints: {
+                mobile: 768,
+                tablet: 992,
+                desktop: 1200
+            },
+            animations: {
+                duration: 300,
+                easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+            }
+        };
+
+        // Utilitaires
+        const Utils = {
+            debounce: (func, wait) => {
+                let timeout;
+                return function executedFunction(...args) {
+                    const later = () => {
+                        clearTimeout(timeout);
+                        func(...args);
+                    };
+                    clearTimeout(timeout);
+                    timeout = setTimeout(later, wait);
+                };
+            },
+
+            throttle: (func, limit) => {
+                let inThrottle;
+                return function() {
+                    const args = arguments;
+                    const context = this;
+                    if (!inThrottle) {
+                        func.apply(context, args);
+                        inThrottle = true;
+                        setTimeout(() => inThrottle = false, limit);
+                    }
+                };
+            },
+
+            isMobile: () => window.innerWidth < CONFIG.breakpoints.mobile
+        };
+
+        // Gestion du menu mobile
+        class MobileMenu {
+            constructor() {
+                this.btn = document.getElementById('mobileMenuBtn');
+                this.menu = document.getElementById('mobileMenu');
+                this.overlay = document.getElementById('mobileMenuOverlay');
+                this.isOpen = false;
+                
+                if (this.btn && this.menu && this.overlay) {
+                    this.links = this.menu.querySelectorAll('a');
+                    this.init();
+                }
+            }
+
+            init() {
+                this.btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.toggle();
+                });
+
+                this.overlay.addEventListener('click', () => {
+                    this.close();
+                });
+                
+                // Fermer le menu lors du clic sur les liens
+                this.links.forEach(link => {
+                    link.addEventListener('click', () => {
+                        this.close();
+                    });
+                });
+
+                // Fermer avec Escape
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && this.isOpen) {
+                        this.close();
+                    }
+                });
+            }
+
+            toggle() {
+                this.isOpen ? this.close() : this.open();
+            }
+
+            open() {
+                this.isOpen = true;
+                this.btn.classList.add('active');
+                this.menu.classList.add('active');
+                this.overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            close() {
+                this.isOpen = false;
+                this.btn.classList.remove('active');
+                this.menu.classList.remove('active');
+                this.overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Gestion du header au scroll
+        class HeaderScroll {
+            constructor() {
+                this.header = document.getElementById('header');
+                this.lastScrollY = 0;
+                this.ticking = false;
+                
+                this.init();
+            }
+
+            init() {
+                window.addEventListener('scroll', () => this.requestTick());
+            }
+
+            requestTick() {
+                if (!this.ticking) {
+                    requestAnimationFrame(() => this.update());
+                    this.ticking = true;
+                }
+            }
+
+            update() {
+                const scrollY = window.pageYOffset;
+                
+                // Effet de transparence
+                if (scrollY > 50) {
+                    this.header.classList.add('scrolled');
+                } else {
+                    this.header.classList.remove('scrolled');
+                }
+
+                // Masquer/afficher sur mobile
+                if (Utils.isMobile()) {
+                    if (scrollY > this.lastScrollY && scrollY > 100) {
+                        // Scroll vers le bas
+                        this.header.style.transform = 'translateY(-100%)';
+                    } else {
+                        // Scroll vers le haut
+                        this.header.style.transform = 'translateY(0)';
+                    }
+                }
+
+                this.lastScrollY = scrollY;
+                this.ticking = false;
+            }
+        }
+
+        // Smooth scrolling pour les ancres
+        class SmoothScroll {
+            constructor() {
+                this.init();
+            }
+
+            init() {
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        
+                        const targetId = anchor.getAttribute('href');
+                        const target = document.querySelector(targetId);
+                        
+                        if (target) {
+                            const headerHeight = document.getElementById('header').offsetHeight;
+                            const targetPosition = target.offsetTop - headerHeight;
+                            
+                            window.scrollTo({
+                                top: targetPosition,
+                                behavior: 'smooth'
+                            });
+                        }
+                    });
+                });
+            }
+        }
+
+        // Animations au scroll
+        class ScrollAnimations {
+            constructor() {
+                this.elements = document.querySelectorAll('.animate-on-scroll');
+                this.observer = null;
+                
+                this.init();
+            }
+
+            init() {
+                if ('IntersectionObserver' in window) {
+                    this.observer = new IntersectionObserver(
+                        (entries) => this.handleIntersection(entries),
+                        {
+                            threshold: 0.1,
+                            rootMargin: '0px 0px -50px 0px'
+                        }
+                    );
+
+                    this.elements.forEach(el => {
+                        this.observer.observe(el);
+                    });
+                }
+            }
+
+            handleIntersection(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                        this.observer.unobserve(entry.target);
+                    }
+                });
+            }
+        }
+
+        // Effet ripple sur les boutons
+        class RippleEffect {
+            constructor() {
+                this.init();
+            }
+
+            init() {
+                document.querySelectorAll('.btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => this.createRipple(e));
+                });
+            }
+
+            createRipple(event) {
+                const button = event.currentTarget;
+                const ripple = document.createElement('span');
+                
+                const rect = button.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = event.clientX - rect.left - size / 2;
+                const y = event.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+                
+                // Supprimer l'ancien ripple s'il existe
+                const oldRipple = button.querySelector('.ripple');
+                if (oldRipple) {
+                    oldRipple.remove();
+                }
+                
+                button.style.position = 'relative';
+                button.style.overflow = 'hidden';
+                button.appendChild(ripple);
+                
+                // Supprimer le ripple après l'animation
+                setTimeout(() => {
+                    if (ripple.parentNode) {
+                        ripple.remove();
+                    }
+                }, 600);
+            }
+        }
+
+        // Optimisations de performance
+        class PerformanceOptimizer {
+            constructor() {
+                this.init();
+            }
+
+            init() {
+                // Réduire les animations sur les appareils lents
+                if (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4) {
+                    document.documentElement.style.setProperty('--transition', 'all 0.2s ease');
+                }
+
+                // Précharger les ressources critiques
+                this.preloadCriticalResources();
+
+                // Optimiser les images
+                this.optimizeImages();
+            }
+
+            preloadCriticalResources() {
+                // Précharger les polices
+                const fontLink = document.createElement('link');
+                fontLink.rel = 'preload';
+                fontLink.href = 'https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap';
+                fontLink.as = 'style';
+                document.head.appendChild(fontLink);
+            }
+
+            optimizeImages() {
+                // Lazy loading natif pour les images
+                document.querySelectorAll('img').forEach(img => {
+                    img.loading = 'lazy';
+                });
+            }
+        }
+
+        // Initialisation de l'application
+        class App {
+            constructor() {
+                this.components = [];
+            }
+
+            init() {
+                // Attendre que le DOM soit prêt
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', () => this.bootstrap());
+                } else {
+                    this.bootstrap();
+                }
+            }
+
+            bootstrap() {
+                // Initialiser tous les composants
+                this.components = [
+                    new MobileMenu(),
+                    new HeaderScroll(),
+                    new SmoothScroll(),
+                    new ScrollAnimations(),
+                    new RippleEffect(),
+                    new PerformanceOptimizer()
+                ];
+
+                // Ajouter la classe loaded pour les animations d'entrée
+                setTimeout(() => {
+                    document.body.classList.add('loaded');
+                }, 100);
+
+                console.log('✅ Guinovo Energy site loaded successfully');
+            }
+        }
+
+        // Démarrer l'application
+        const app = new App();
+        app.init();
+    </script>
+</body>
+</html>

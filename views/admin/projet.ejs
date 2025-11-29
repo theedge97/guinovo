@@ -1,0 +1,482 @@
+
+<%- include('menue'); -%>
+
+    <!-- MAIN -->
+    <main>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h4 fw-bold">Gestion des projets</h1>
+            <button class="btn btn-ge" id="openAddModal">
+                <i class="fas fa-plus"></i> Nouveau projet
+            </button>
+        </div>
+
+        <!-- Filtres -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <input type="text" class="form-control" placeholder="Rechercher..." id="searchInput" value="<%= filtres.recherche %>">
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" id="statusFilter">
+                    <option value="">Tous les statuts</option>
+                    <option value="publie" <%= filtres.statut === 'publie' ? 'selected' : '' %>>Publiés</option>
+                    <option value="brouillon" <%= filtres.statut === 'brouillon' ? 'selected' : '' %>>Brouillons</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Tableau -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Liste des projets (<%= pagination.total %>)</h5>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Titre</th>
+                            <th>Client</th>
+                            <th>Statut</th>
+                            <th>Date début</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% projets.forEach(p => { %>
+                        <tr>
+                            <td class="align-middle"><%= p.titre %></td>
+                            <td class="align-middle"><%= p.client || '-' %></td>
+                            <td class="align-middle">
+                                <span class="status-badge status-<%= p.statut_publication === 'publie' ? 'publie' : 'brouillon' %>">
+                                    <%= p.statut_publication === 'publie' ? 'Publiée' : 'Brouillon' %>
+                                </span>
+                            </td>
+                            <td class="align-middle text-muted small">
+                                <%= p.date_debut ? new Date(p.date_debut).toLocaleDateString('fr-FR') : '-' %>
+                            </td>
+                            <td class="align-middle text-end">
+                                <button class="btn btn-sm btn-outline-primary" onclick='openEditModal(<%= JSON.stringify(p) %>)'>
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick='openDeleteModal(<%= p.id %>, "<%= p.titre %>")'>
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav class="mt-4">
+            <ul class="pagination justify-content-center">
+                <% for(let i = 1; i <= pagination.pages; i++) { %>
+                    <li class="page-item <%= i === pagination.page ? 'active' : '' %>">
+                        <a class="page-link" href="?page=<%= i %>&recherche=<%= filtres.recherche %>&statut=<%= filtres.statut %>">
+                            <%= i %>
+                        </a>
+                    </li>
+                <% } %>
+            </ul>
+        </nav>
+    </main>
+
+    <!-- ==================== MODAL AJOUT ==================== -->
+    <div class="modal fade" id="addModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <form id="addForm" enctype="multipart/form-data">
+                <div class="modal-content">
+                    <div class="modal-header" style="background: var(--ge-green); color: white;">
+                        <h5 class="modal-title">Nouveau projet</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <!-- FORMULAIRE AJOUT -->
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label class="form-label">Titre <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" name="titre" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Type de projet</label>
+                                <select class="form-select" name="type_projet">
+                                    <option value="smart_meters">Smart Meters</option>
+                                    <option value="mini_centrale">Mini-centrale</option>
+                                    <option value="distribution">Distribution</option>
+                                    <option value="ingenierie">Ingénierie</option>
+                                    <option value="autre">Autre</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-6">
+                                <label class="form-label">Client <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" name="client" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Localisation <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" name="localisation" required>
+                            </div>
+                        </div>
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-6">
+                                <label class="form-label">Date début</label>
+                                <input type="date" class="form-control" name="date_debut">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Date fin</label>
+                                <input type="date" class="form-control" name="date_fin">
+                            </div>
+                        </div>
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-6">
+                                <label class="form-label">Budget approximatif</label>
+                                <select class="form-select" name="budget_range">
+                                    <option value="">Non renseigné</option>
+                                    <option value="moins-50k">Moins de 50 000 €</option>
+                                    <option value="50k-200k">50 000 - 200 000 €</option>
+                                    <option value="200k-1m">200 000 - 1M €</option>
+                                    <option value="plus-1m">Plus de 1M €</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Statut du projet</label>
+                                <select class="form-select" name="statut_projet">
+                                    <option value="planifie">Planifié</option>
+                                    <option value="en_cours">En cours</option>
+                                    <option value="complete">Complété</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-6">
+                                <label class="form-label">Statut de publication</label>
+                                <select class="form-select" name="statut_publication">
+                                    <option value="brouillon">Brouillon</option>
+                                    <option value="publie">Publiée</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 d-flex align-items-center">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="afficher_accueil" id="add-afficher_accueil">
+                                    <label class="form-check-label" for="add-afficher_accueil">Afficher en page d'accueil</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <label class="form-label">Description courte</label>
+                            <textarea class="form-control" name="description_courte" rows="3"></textarea>
+                        </div>
+                        <div class="mt-3">
+                            <label class="form-label">Description complète <span class="text-danger">*</span></label>
+                            <textarea class="form-control" name="description" rows="6" required></textarea>
+                        </div>
+                        <div class="mt-3">
+                            <label class="form-label">Image principale</label>
+                            <input type="file" class="form-control" name="image_principale" accept="image/*">
+                        </div>
+                        <div class="mt-3">
+                            <label class="form-label">Meta title (SEO)</label>
+                            <input type="text" class="form-control" name="meta_title">
+                        </div>
+                        <div class="mt-3">
+                            <label class="form-label">Meta description (SEO)</label>
+                            <textarea class="form-control" name="meta_description" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                        <button type="submit" class="btn btn-ge">Créer</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL MODIFIER ==================== -->
+    <div class="modal fade" id="editModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <form id="editForm" enctype="multipart/form-data">
+                <input type="hidden" name="_method" value="PUT">
+                <div class="modal-content">
+                    <div class="modal-header" style="background: var(--ge-green); color: white;">
+                        <h5 class="modal-title">Modifier le projet</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <!-- FORMULAIRE MODIFIER -->
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label class="form-label">Titre <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" name="titre" id="edit-titre" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Type de projet</label>
+                                <select class="form-select" name="type_projet" id="edit-type_projet">
+                                    <option value="smart_meters">Smart Meters</option>
+                                    <option value="mini_centrale">Mini-centrale</option>
+                                    <option value="distribution">Distribution</option>
+                                    <option value="ingenierie">Ingénierie</option>
+                                    <option value="autre">Autre</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-6">
+                                <label class="form-label">Client <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" name="client" id="edit-client" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Localisation <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" name="localisation" id="edit-localisation" required>
+                            </div>
+                        </div>
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-6">
+                                <label class="form-label">Date début</label>
+                                <input type="date" class="form-control" name="date_debut" id="edit-date_debut">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Date fin</label>
+                                <input type="date" class="form-control" name="date_fin" id="edit-date_fin">
+                            </div>
+                        </div>
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-6">
+                                <label class="form-label">Budget approximatif</label>
+                                <select class="form-select" name="budget_range" id="edit-budget_range">
+                                    <option value="">Non renseigné</option>
+                                    <option value="moins-50k">Moins de 50 000 €</option>
+                                    <option value="50k-200k">50 000 - 200 000 €</option>
+                                    <option value="200k-1m">200 000 - 1M €</option>
+                                    <option value="plus-1m">Plus de 1M €</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Statut du projet</label>
+                                <select class="form-select" name="statut_projet" id="edit-statut_projet">
+                                    <option value="planifie">Planifié</option>
+                                    <option value="en_cours">En cours</option>
+                                    <option value="complete">Complété</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-6">
+                                <label class="form-label">Statut de publication</label>
+                                <select class="form-select" name="statut_publication" id="edit-statut_publication">
+                                    <option value="brouillon">Brouillon</option>
+                                    <option value="publie">Publiée</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 d-flex align-items-center">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="afficher_accueil" id="edit-afficher_accueil">
+                                    <label class="form-check-label" for="edit-afficher_accueil">Afficher en page d'accueil</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <label class="form-label">Description courte</label>
+                            <textarea class="form-control" name="description_courte" id="edit-description_courte" rows="3"></textarea>
+                        </div>
+                        <div class="mt-3">
+                            <label class="form-label">Description complète <span class="text-danger">*</span></label>
+                            <textarea class="form-control" name="description" id="edit-description" rows="6" required></textarea>
+                        </div>
+                        <div class="mt-3">
+                            <label class="form-label">Image actuelle</label>
+                            <div id="current-image" class="mb-2"></div>
+                            <input type="file" class="form-control" name="image_principale" accept="image/*">
+                        </div>
+                        <div class="mt-3">
+                            <label class="form-label">Meta title (SEO)</label>
+                            <input type="text" class="form-control" name="meta_title" id="edit-meta_title">
+                        </div>
+                        <div class="mt-3">
+                            <label class="form-label">Meta description (SEO)</label>
+                            <textarea class="form-control" name="meta_description" id="edit-meta_description" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                        <button type="submit" class="btn btn-ge">Sauvegarder</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL SUPPRIMER ==================== -->
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog">
+            <form id="deleteForm">
+                <div class="modal-content">
+                    <div class="modal-header bg-danger text-white">
+                        <h5 class="modal-title">Confirmer la suppression</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Supprimer le projet <strong id="delete-title"></strong> ?</p>
+                        <p class="text-danger">Cette action est irréversible.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                        <button type="submit" class="btn btn-ge-danger">Supprimer</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Modales
+        const addModal = new bootstrap.Modal('#addModal');
+        const editModal = new bootstrap.Modal('#editModal');
+        const deleteModal = new bootstrap.Modal('#deleteModal');
+
+        $('#openAddModal').on('click', () => addModal.show());
+
+        function openEditModal(p) {
+            $('#editForm').attr('action', `/admin/projets/${p.id}/modifier`);
+            $('#edit-titre').val(p.titre);
+            $('#edit-client').val(p.client);
+            $('#edit-localisation').val(p.localisation);
+            $('#edit-date_debut').val(p.date_debut ? p.date_debut.split('T')[0] : '');
+            $('#edit-date_fin').val(p.date_fin ? p.date_fin.split('T')[0] : '');
+            $('#edit-budget_range').val(p.budget_range);
+            $('#edit-type_projet').val(p.type_projet);
+            $('#edit-statut_projet').val(p.statut_projet);
+            $('#edit-statut_publication').val(p.statut_publication);
+            $('#edit-afficher_accueil').prop('checked', p.afficher_accueil);
+            $('#edit-description_courte').val(p.description_courte);
+            $('#edit-description').val(p.description);
+            $('#edit-meta_title').val(p.meta_title);
+            $('#edit-meta_description').val(p.meta_description);
+            $('#current-image').html(p.image_principale ? `<img src="../../assets/image/projets/${p.image_principale}" class="img-thumbnail" style="max-height:150px;">` : '<em class="text-muted">Aucune image</em>');
+            editModal.show();
+        }
+
+        function openDeleteModal(id, titre) {
+            $('#deleteForm').attr('action', `/admin/projets/${id}/supprimer`);
+            $('#delete-title').text(titre);
+            deleteModal.show();
+        }
+
+        // Filtres
+        let timeout;
+        $('#searchInput').on('keyup', function() {
+            clearTimeout(timeout);
+            timeout = setTimeout(() => {
+                const q = $(this).val();
+                const s = $('#statusFilter').val();
+                window.location = `?recherche=${encodeURIComponent(q)}&statut=${s}`;
+            }, 500);
+        });
+        $('#statusFilter').on('change', function() {
+            const q = $('#searchInput').val();
+            const s = $(this).val();
+            window.location = `?recherche=${encodeURIComponent(q)}&statut=${s}`;
+        });
+
+        // jQuery Validate + AJAX
+        $(document).ready(function() {
+            // Ajouter
+            $('#addForm').validate({
+                rules: {
+                    titre: { required: true, minlength: 5 },
+                    client: { required: true },
+                    localisation: { required: true },
+                    description: { required: true, minlength: 10 }
+                },
+                messages: {
+                    titre: "Le titre est obligatoire (min 5 caractères)",
+                    client: "Le client est obligatoire",
+                    localisation: "La localisation est obligatoire",
+                    description: "La description complète est obligatoire (min 10 caractères)"
+                },
+                submitHandler: function(form) {
+                    const formData = new FormData(form);
+                    $.ajax({
+                        url: '/admin/projets/nouveau',
+                        type: 'POST',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        success: function(res) {
+                            alert(res.message);
+                            addModal.hide();
+                            location.reload();
+                        },
+                        error: function(xhr) {
+                            alert(xhr.responseJSON?.error || 'Erreur lors de la création');
+                        }
+                    });
+                }
+            });
+
+            // Modifier
+            $('#editForm').validate({
+                rules: {
+                    titre: { required: true, minlength: 5 },
+                    client: { required: true },
+                    localisation: { required: true },
+                    description: { required: true, minlength: 10 }
+                },
+                messages: {
+                    titre: "Le titre est obligatoire (min 5 caractères)",
+                    client: "Le client est obligatoire",
+                    localisation: "La localisation est obligatoire",
+                    description: "La description complète est obligatoire (min 10 caractères)"
+                },
+                submitHandler: function(form) {
+                    const formData = new FormData(form);
+                    formData.append('_method', 'PUT');
+                    alert($(form).attr('action'))
+                    $.ajax({
+                        url: $(form).attr('action'),
+                        type: 'PUT',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        success: function(res) {
+                            alert(res.message);
+                            editModal.hide();
+                            location.reload();
+                        },
+                        error: function(xhr) {
+                            alert(xhr.responseJSON?.error || 'Erreur lors de la modification');
+                        }
+                    });
+                }
+            });
+
+            // Supprimer
+            $('#deleteForm').on('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                formData.append('_method', 'DELETE');
+                $.ajax({
+                    url: $(this).attr('action'),
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(res) {
+                        alert(res.message);
+                        deleteModal.hide();
+                        location.reload();
+                    },
+                    error: function() {
+                        alert('Erreur lors de la suppression');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Guinovo Energy | Solutions Énergétiques Innovantes en Guinée</title>
+    <meta name="description" content="Contactez Guinovo Energy pour vos projets énergétiques. Demandez un devis, explorez nos partenariats ou discutez de vos besoins en solutions intelligentes.">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* ===== VARIABLES CSS ===== */
+        /* Erreurs jQuery Validation */
+.error-text {
+  color: #e74c3c;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+input.error, textarea.error, select.error {
+  border-color: #e74c3c !important;
+  box-shadow: 0 0 0 0.2rem rgba(231, 76, 60, 0.25);
+}
+
+input.valid, textarea.valid, select.valid {
+  border-color: var(--green-energy) !important;
+  box-shadow: 0 0 0 0.2rem rgba(27, 106, 49, 0.15);
+}
+
+.form-status {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--border-radius);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.form-status.success {
+  background: rgba(27, 106, 49, 0.1);
+  color: var(--green-energy);
+  border: 1px solid var(--green-energy);
+}
+
+.form-status.error {
+  background: rgba(231, 76, 60, 0.1);
+  color: #e74c3c;
+  border: 1px solid #e74c3c;
+}
+        :root {
+            --green-energy: #1B6A31;
+            --blue-trust: #276DB1;
+            --yellow-accent: #EBC90F;
+            --gray-tech: #8D8E8D;
+            --white: #FFFFFF;
+            --light-gray: #F8F9FA;
+            --dark: #333333;
+            --shadow-light: 0 2px 10px rgba(0,0,0,0.1);
+            --shadow-medium: 0 10px 30px rgba(0,0,0,0.15);
+            --shadow-heavy: 0 20px 40px rgba(0,0,0,0.2);
+            --border-radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 20px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translate3d(-30px, 0, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* ===== UTILITAIRES ===== */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-light);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+            position: relative;
+        }
+
+        .logo-container {
+            flex-shrink: 0;
+            z-index: 1001;
+        }
+
+        .logo-svg {
+            height: 45px;
+            width: auto;
+            transition: var(--transition);
+        }
+
+        .nav-menu {
+            display: none;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-menu li {
+            margin: 0;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 10px 16px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 15px;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a:focus,
+        .nav-menu a.active {
+            color: var(--green-energy);
+            background-color: rgba(27, 106, 49, 0.08);
+        }
+
+        .mobile-menu-btn {
+            display: flex;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 6px;
+            transition: var(--transition);
+            z-index: 1001;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 24px;
+            height: 3px;
+            background-color: var(--green-energy);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-btn span:not(:last-child) {
+            margin-bottom: 4px;
+        }
+
+        .lang-btn {
+            padding: 8px 12px;
+            border: 1px solid var(--gray-tech);
+            background: transparent;
+            color: var(--gray-tech);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .lang-btn.active,
+        .lang-btn:hover {
+            background: var(--green-energy);
+            color: var(--white);
+            border-color: var(--green-energy);
+        }
+
+        .desktop-language {
+            display: none;
+            gap: 8px;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            min-height: 60vh;
+            background: linear-gradient(135deg, var(--green-energy) 0%, var(--blue-trust) 100%);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            padding: 100px 0 60px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(235, 201, 15, 0.1) 0%, transparent 50%);
+            animation: float 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .hero-tagline {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            font-weight: 300;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            animation: slideInLeft 0.8s ease-out 0.2s both;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 14px;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .breadcrumb a {
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--yellow-accent);
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-section {
+            padding: 80px 0;
+            background: var(--light-gray);
+            position: relative;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(27, 106, 49, 0.03) 0%, transparent 60%),
+                radial-gradient(circle at 90% 80%, rgba(39, 109, 177, 0.03) 0%, transparent 60%);
+        }
+
+        .contact-grid {
+            display: grid;
+            gap: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-info {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+        }
+
+        .contact-info:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .contact-info h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--green-energy);
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            color: var(--gray-tech);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .contact-methods {
+            display: grid;
+            gap: 20px;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .contact-method:last-child {
+            border-bottom: none;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--green-energy), var(--blue-trust));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--green-energy);
+            margin-bottom: 5px;
+        }
+
+        .contact-details p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .contact-details a {
+            color: var(--gray-tech);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-details a:hover {
+            color: var(--green-energy);
+        }
+
+        /* ===== FORMULAIRES ===== */
+        .forms-section {
+            background: var(--white);
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 700;
+            color: var(--green-energy);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--gray-tech);
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 15px 30px;
+            background: transparent;
+            border: 2px solid var(--gray-tech);
+            color: var(--gray-tech);
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(27, 106, 49, 0.1), transparent);
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover::before {
+            left: 100%;
+        }
+
+        .tab-btn.active {
+            background: var(--green-energy);
+            color: var(--white);
+            border-color: var(--green-energy);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(27, 106, 49, 0.3);
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-content {
+            display: none;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow-medium);
+            border-top: 4px solid var(--green-energy);
+        }
+
+        .form-content.active {
+            display: block;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: var(--transition);
+            background: var(--white);
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--green-energy);
+            box-shadow: 0 0 0 3px rgba(27, 106, 49, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px 32px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            min-width: 200px;
+        }
+
+        .btn-primary {
+            background: var(--green-energy);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(27, 106, 49, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(27, 106, 49, 0.4);
+            background: #155a28;
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            background: #20b858;
+        }
+
+        /* ===== SOCIAL & WHATSAPP ===== */
+        .social-contact {
+            background: var(--light-gray);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .social-grid {
+            display: grid;
+            gap: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .social-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+        }
+
+        .social-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .social-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .whatsapp-card .social-icon {
+            background: #25d366;
+        }
+
+        .linkedin-card .social-icon {
+            background: #0077b5;
+        }
+
+        .facebook-card .social-icon {
+            background: #1877f2;
+        }
+
+        .social-card:hover .social-icon {
+            transform: scale(1.1);
+        }
+
+        .social-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--green-energy);
+            margin-bottom: 15px;
+        }
+
+        .social-card p {
+            color: var(--gray-tech);
+            margin-bottom: 25px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 767px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .hero {
+                padding: 80px 0 50px;
+            }
+
+            .contact-section,
+            .forms-section,
+            .social-contact {
+                padding: 60px 0;
+            }
+
+            .contact-info,
+            .form-content {
+                padding: 30px 20px;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .desktop-language {
+                display: none;
+            }
+
+            .form-tabs {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .nav-container {
+                height: 80px;
+            }
+
+            .mobile-menu-btn {
+                display: none;
+            }
+
+            .nav-menu {
+                display: flex;
+            }
+
+            .desktop-language {
+                display: flex;
+            }
+
+            .hero {
+                padding: 120px 0 80px;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr 2fr;
+            }
+
+            .social-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .form-row.two-cols {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .social-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* ===== ANIMATIONS AU SCROLL ===== */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== UTILITAIRES ===== */
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav-container">
+                <!-- Logo -->
+                <div class="logo-container">
+                    <svg class="logo-svg" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+                        <g>
+                            <circle cx="25" cy="30" r="20" fill="#1B6A31"/>
+                            <path d="M15 25 L35 25 L35 30 L20 30" fill="white"/>
+                            <circle cx="50" cy="30" r="20" fill="#276DB1"/>
+                            <path d="M40 20 L60 20 L60 25 L45 25 L45 35 L60 35 L60 40 L40 40 Z" fill="white"/>
+                            <path d="M50 25 L55 25 L55 35" stroke="#EBC90F" stroke-width="2" fill="none"/>
+                        </g>
+                        <text x="80" y="25" font-family="Montserrat" font-size="16" font-weight="400" fill="#8D8E8D">Guinovo</text>
+                        <text x="80" y="45" font-family="Montserrat" font-size="16" font-weight="600" fill="#EBC90F">energy</text>
+                    </svg>
+                </div>
+
+                <!-- Navigation Desktop -->
+                <ul class="nav-menu">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="a-propos.html">À propos</a></li>
+                    <li><a href="solutions.html">Solutions</a></li>
+                    <li><a href="projets.html">Projets</a></li>
+                    <li><a href="actualites.html">Actualités</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+
+                <!-- Sélecteur de langue Desktop -->
+                <div class="desktop-language">
+                    <a href="/fr/contact" class="lang-btn active">FR</a>
+                    <a href="/en/contact" class="lang-btn">EN</a>
+                </div>
+
+                <!-- Menu Mobile Button -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu de navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Contactez-Nous</h1>
+                <p class="hero-tagline">Votre partenaire énergie intelligente vous écoute</p>
+                <nav class="breadcrumb" aria-label="Fil d'Ariane">
+                    <a href="index.html">Accueil</a>
+                    <span><i class="fas fa-chevron-right"></i></span>
+                    <span>Contact</span>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Info Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info animate-on-scroll">
+                    <h2>Nos Coordonnées</h2>
+                    <p>Guinovo Energy est à votre disposition pour répondre à vos questions, étudier vos projets énergétiques et vous accompagner dans vos besoins en solutions intelligentes.</p>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Siège Social</h4>
+                                <p>Conakry, République de Guinée<br>Quartier des Affaires</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Téléphone</h4>
+                                <p><a href="tel:+224123456789">+224 123 456 789</a></p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Email Professionnel</h4>
+                                <p><a href="mailto:contact@guinovo-energy.com">contact@guinovo-energy.com</a></p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Horaires d'Ouverture</h4>
+                                <p>Lun - Ven : 8h00 - 18h00<br>Sam : 9h00 - 13h00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="animate-on-scroll">
+                    <div style="background: var(--white); border-radius: var(--border-radius); padding: 40px; box-shadow: var(--shadow-light);">
+                        <h3 style="color: var(--green-energy); margin-bottom: 20px; font-size: 1.5rem;">Localisez-Nous</h3>
+                        <div style="width: 100%; height: 300px; background: linear-gradient(135deg, var(--light-gray), #e0e0e0); border-radius: 8px; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--gray-tech); color: var(--gray-tech);">
+                            <div style="text-align: center;">
+                                <i class="fas fa-map" style="font-size: 3rem; margin-bottom: 15px; color: var(--green-energy);"></i>
+                                <h4>Carte Interactive</h4>
+                                <p>Guinovo Energy - Conakry</p>
+                                <p style="font-size: 0.9rem; opacity: 0.8;">(Intégration Google Maps à venir)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Forms Section -->
+    <section class="forms-section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2 class="section-title">Comment Pouvons-Nous Vous Aider ?</h2>
+                <p class="section-subtitle">
+                    Choisissez le type de demande qui correspond le mieux à vos besoins
+                </p>
+            </div>
+
+            <div class="form-tabs">
+                <button class="tab-btn active" data-tab="devis">
+                    <i class="fas fa-calculator"></i>
+                    Demander un Devis
+                </button>
+                <button class="tab-btn" data-tab="partenariat">
+                    <i class="fas fa-handshake"></i>
+                    Partenariat
+                </button>
+                <button class="tab-btn" data-tab="general">
+                    <i class="fas fa-envelope"></i>
+                    Contact Général
+                </button>
+            </div>
+
+            <div class="form-container">
+                <!-- Formulaire Devis -->
+                <div class="form-content active" id="devis-form">
+                    <div class="success-message" id="devis-success">
+                        <i class="fas fa-check-circle"></i>
+                        Votre demande de devis a été envoyée avec succès ! Notre équipe vous contactera dans les plus brefs délais.
+                    </div>
+                    <div class="error-message" id="devis-error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Une erreur s'est produite lors de l'envoi. Veuillez réessayer ou nous contacter directement.
+                    </div>
+                    
+                    <h3 style="color: var(--green-energy); margin-bottom: 25px; text-align: center;">
+                        <i class="fas fa-calculator"></i>
+                        Demande de Devis Personnalisé
+                    </h3>
+       
+                    
+                    <form id="devisForm" novalidate>
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="devis-nom">Nom complet <span class="required">*</span></label>
+      <input type="text" id="devis-nom" name="nom_complet" required>
+    </div>
+    <div class="form-group">
+      <label for="devis-email">Email professionnel <span class="required">*</span></label>
+      <input type="email" id="devis-email" name="email" required>
+    </div>
+  </div>
+
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="devis-telephone">Téléphone <span class="required">*</span></label>
+      <input type="tel" id="devis-telephone" name="telephone" required>
+    </div>
+    <div class="form-group">
+      <label for="devis-entreprise">Entreprise/Organisation</label>
+      <input type="text" id="devis-entreprise" name="entreprise">
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="devis-solution">Type de solution <span class="required">*</span></label>
+    <select id="devis-solution" name="type_solution" required>
+      <option value="">-- Sélectionnez une solution --</option>
+      <option value="smart_meters">Compteurs Intelligents (Smart Meters)</option>
+      <option value="mini_centrale">Mini-Centrales Électriques</option>
+      <option value="distribution">Distribution & Négoce</option>
+      <option value="ingenierie">Services d'Ingénierie</option>
+      <option value="maintenance">Maintenance & Support</option>
+      <option value="autre">Autre (à préciser)</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="devis-description">Description détaillée de votre projet <span class="required">*</span></label>
+    <textarea id="devis-description" name="description_projet"
+              placeholder="Décrivez votre projet, vos besoins spécifiques, la localisation, le budget approximatif, les délais souhaités..." required></textarea>
+  </div>
+
+  <div class="form-group">
+    <label for="devis-budget">Budget approximatif</label>
+    <select id="devis-budget" name="budget_range">
+      <option value="">-- Budget indicatif --</option>
+      <option value="moins-10k">Moins de 10 000 €</option>
+      <option value="10k-50k">10 000 € - 50 000 €</option>
+      <option value="50k-100k">50 000 € - 100 000 €</option>
+      <option value="100k-500k">100 000 € - 500 000 €</option>
+      <option value="plus-500k">Plus de 500 000 €</option>
+    </select>
+  </div>
+
+  <div class="form-group text-center">
+    <button type="submit" class="btn btn-primary submit-btn">
+      <i class="fas fa-paper-plane"></i> Envoyer ma demande
+    </button>
+  </div>
+
+  <p class="form-status" style="display:none;"></p>
+</form>
+                </div>
+
+                <!-- Formulaire Partenariat -->
+                <div class="form-content" id="partenariat-form">
+                    <div class="success-message" id="partenariat-success">
+                        <i class="fas fa-check-circle"></i>
+                        Votre proposition de partenariat a été transmise ! Notre équipe commerciale vous recontactera rapidement.
+                    </div>
+                    <div class="error-message" id="partenariat-error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Une erreur s'est produite lors de l'envoi. Veuillez réessayer ou nous contacter directement.
+                    </div>
+                    
+                    <h3 style="color: var(--blue-trust); margin-bottom: 25px; text-align: center;">
+                        <i class="fas fa-handshake"></i>
+                        Proposition de Partenariat
+                    </h3>
+                    
+                    <form id="partenariatForm" novalidate>
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="part-nom">Nom & Prénom <span class="required">*</span></label>
+      <input type="text" id="part-nom" name="nom_contact" required>
+    </div>
+    <div class="form-group">
+      <label for="part-fonction">Fonction/Poste <span class="required">*</span></label>
+      <input type="text" id="part-fonction" name="poste" required>
+    </div>
+  </div>
+
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="part-email">Email professionnel <span class="required">*</span></label>
+      <input type="email" id="part-email" name="email" required>
+    </div>
+    <div class="form-group">
+      <label for="part-telephone">Téléphone direct <span class="required">*</span></label>
+      <input type="tel" id="part-telephone" name="telephone" required>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="part-entreprise">Entreprise/Organisation <span class="required">*</span></label>
+    <input type="text" id="part-entreprise" name="nom_entreprise" required>
+  </div>
+
+  <div class="form-group">
+    <label for="part-secteur">Secteur d'activité <span class="required">*</span></label>
+    <select id="part-secteur" name="domaine_activite" required>
+      <option value="">-- Sélectionnez votre secteur --</option>
+      <option value="energie">Énergie & Utilities</option>
+      <option value="technologie">Technologies & IT</option>
+      <option value="construction">Construction & BTP</option>
+      <option value="industrie">Industrie & Manufacturing</option>
+      <option value="finance">Finance & Investissement</option>
+      <option value="consulting">Conseil & Services</option>
+      <option value="public">Secteur Public</option>
+      <option value="autre">Autre</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="part-type">Type de partenariat envisagé <span class="required">*</span></label>
+    <select id="part-type" name="type_partenariat" required>
+      <option value="">-- Type de collaboration --</option>
+      <option value="commercial">Partenariat Commercial</option>
+      <option value="technique">Partenariat Technique</option>
+      <option value="financier">Partenariat Financier</option>
+      <option value="distribution">Distribution/Revente</option>
+      <option value="joint-venture">Joint-Venture</option>
+      <option value="recherche">R&D / Innovation</option>
+      <option value="autre">Autre</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="part-description">Présentation de votre proposition <span class="required">*</span></label>
+    <textarea id="part-description" name="description_proposition"
+              placeholder="Présentez votre entreprise, vos objectifs de partenariat, la valeur ajoutée mutuelle, les synergies envisagées..." required></textarea>
+  </div>
+
+  <div class="form-group text-center">
+    <button type="submit" class="btn btn-primary submit-btn">
+      <i class="fas fa-handshake"></i> Soumettre ma proposition
+    </button>
+  </div>
+
+  <p class="form-status" style="display:none;"></p>
+</form>
+
+                </div>
+
+                <!-- Formulaire Contact Général -->
+                <div class="form-content" id="general-form">
+                    <div class="success-message" id="general-success">
+                        <i class="fas fa-check-circle"></i>
+                        Votre message a été envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.
+                    </div>
+                    <div class="error-message" id="general-error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Une erreur s'est produite lors de l'envoi. Veuillez réessayer ou nous contacter directement.
+                    </div>
+                    
+                    <h3 style="color: var(--yellow-accent); margin-bottom: 25px; text-align: center; color: var(--dark);">
+                        <i class="fas fa-envelope"></i>
+                        Contact Général
+                    </h3>
+                    <form id="contactForm" novalidate>
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="gen-nom">Nom complet <span class="required">*</span></label>
+      <input type="text" id="gen-nom" name="nom" required>
+    </div>
+    <div class="form-group">
+      <label for="gen-email">Adresse email <span class="required">*</span></label>
+      <input type="email" id="gen-email" name="email" required>
+    </div>
+  </div>
+
+  <div class="form-row two-cols">
+    <div class="form-group">
+      <label for="gen-telephone">Téléphone</label>
+      <input type="tel" id="gen-telephone" name="telephone">
+    </div>
+    <div class="form-group">
+      <label for="gen-sujet">Sujet <span class="required">*</span></label>
+      <select id="gen-sujet" name="sujet" required>
+        <option value="">-- Choisissez un sujet --</option>
+        <option value="information">Demande d'information</option>
+        <option value="support">Support technique</option>
+        <option value="carriere">Opportunités de carrière</option>
+        <option value="presse">Relations presse</option>
+        <option value="feedback">Feedback/Suggestion</option>
+        <option value="autre">Autre</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="gen-message">Votre message <span class="required">*</span></label>
+    <textarea id="gen-message" name="message"
+              placeholder="Écrivez votre message..." required></textarea>
+  </div>
+
+  <div class="form-group text-center">
+    <button type="submit" class="btn btn-primary submit-btn">
+      <i class="fas fa-paper-plane"></i> Envoyer le message
+    </button>
+  </div>
+
+  <p class="form-status" style="display:none;"></p>
+</form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Contact Section -->
+    <section class="social-contact">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2 class="section-title">Suivez-Nous & Échangez</h2>
+                <p class="section-subtitle">
+                    Rejoignez notre communauté et restez informé de nos actualités énergétiques
+                </p>
+            </div>
+
+            <div class="social-grid">
+                <div class="social-card whatsapp-card animate-on-scroll">
+                    <div class="social-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>WhatsApp Business</h3>
+                    <p>Contactez-nous directement via WhatsApp pour une réponse rapide à vos questions.</p>
+                    <a href="https://wa.me/+224123456789?text=Bonjour%20Guinovo%20Energy,%20je%20souhaite%20des%20informations%20sur%20vos%20solutions%20énergétiques." 
+                       class="btn btn-whatsapp" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i>
+                        Démarrer une conversation
+                    </a>
+                </div>
+
+                <div class="social-card linkedin-card animate-on-scroll">
+                    <div class="social-icon">
+                        <i class="fab fa-linkedin-in"></i>
+                    </div>
+                    <h3>LinkedIn</h3>
+                    <p>Connectez-vous avec nous sur LinkedIn pour suivre nos actualités professionnelles.</p>
+                    <a href="#" class="btn btn-primary" target="_blank" rel="noopener">
+                        <i class="fab fa-linkedin-in"></i>
+                        Suivre sur LinkedIn
+                    </a>
+                </div>
+
+                <div class="social-card facebook-card animate-on-scroll">
+                    <div class="social-icon">
+                        <i class="fab fa-facebook-f"></i>
+                    </div>
+                    <h3>Facebook</h3>
+                    <p>Rejoignez notre page Facebook pour découvrir nos projets et innovations.</p>
+                    <a href="#" class="btn btn-primary" target="_blank" rel="noopener">
+                        <i class="fab fa-facebook-f"></i>
+                        Suivre sur Facebook
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: var(--dark); color: var(--white); padding: 60px 0 30px;">
+        <div class="container">
+            <div style="display: grid; gap: 40px; margin-bottom: 40px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div>
+                    <h3 style="font-size: 1.3rem; font-weight: 600; color: var(--yellow-accent); margin-bottom: 20px;">Guinovo Energy</h3>
+                    <p style="color: #ccc; line-height: 1.8;">Leader des solutions énergétiques intelligentes en Guinée, nous révolutionnons la gestion de l'électricité avec innovation et fiabilité.</p>
+                    <div style="display: flex; gap: 15px; margin-top: 20px;">
+                        <a href="#" style="width: 45px; height: 45px; background: var(--green-energy); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); text-decoration: none; transition: var(--transition);">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" style="width: 45px; height: 45px; background: var(--green-energy); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); text-decoration: none; transition: var(--transition);">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://wa.me/+224123456789" style="width: 45px; height: 45px; background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); text-decoration: none; transition: var(--transition);">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="font-size: 1.3rem; font-weight: 600; color: var(--yellow-accent); margin-bottom: 20px;">Nos Solutions</h3>
+                    <p style="margin-bottom: 8px;"><a href="solutions.html" style="color: #ccc; text-decoration: none; line-height: 1.8; transition: var(--transition);">Compteurs Intelligents</a></p>
+                    <p style="margin-bottom: 8px;"><a href="solutions.html" style="color: #ccc; text-decoration: none; line-height: 1.8; transition: var(--transition);">Mini-Centrales</a></p>
+                    <p style="margin-bottom: 8px;"><a href="solutions.html" style="color: #ccc; text-decoration: none; line-height: 1.8; transition: var(--transition);">Distribution & Négoce</a></p>
+                    <p><a href="solutions.html" style="color: #ccc; text-decoration: none; line-height: 1.8; transition: var(--transition);">Services d'Ingénierie</a></p>
+                </div>
+
+                <div>
+                    <h3 style="font-size: 1.3rem; font-weight: 600; color: var(--yellow-accent); margin-bottom: 20px;">Entreprise</h3>
+                    <p style="margin-bottom: 8px;"><a href="a-propos.html" style="color: #ccc; text-decoration: none; line-height: 1.8; transition: var(--transition);">À propos</a></p>
+                    <p style="margin-bottom: 8px;"><a href="projets.html" style="color: #ccc; text-decoration: none; line-height: 1.8; transition: var(--transition);">Nos projets</a></p>
+                    <p style="margin-bottom: 8px;"><a href="actualites.html" style="color: #ccc; text-decoration: none; line-height: 1.8; transition: var(--transition);">Actualités</a></p>
+                    <p><a href="contact.html" style="color: #ccc; text-decoration: none; line-height: 1.8; transition: var(--transition);">Contact</a></p>
+                </div>
+
+                <div>
+                    <h3 style="font-size: 1.3rem; font-weight: 600; color: var(--yellow-accent); margin-bottom: 20px;">Contact Direct</h3>
+                    <p style="color: #ccc; line-height: 1.8; margin-bottom: 8px;"><i class="fas fa-map-marker-alt" style="margin-right: 8px;"></i> Conakry, Guinée</p>
+                    <p style="color: #ccc; line-height: 1.8; margin-bottom: 8px;"><i class="fas fa-phone" style="margin-right: 8px;"></i> +224 123 456 789</p>
+                    <p style="color: #ccc; line-height: 1.8; margin-bottom: 8px;"><i class="fas fa-envelope" style="margin-right: 8px;"></i> contact@guinovo-energy.com</p>
+                    <p style="color: #ccc; line-height: 1.8;"><i class="fab fa-whatsapp" style="margin-right: 8px;"></i> WhatsApp Business</p>
+                </div>
+            </div>
+
+            <div style="border-top: 1px solid #555; padding-top: 30px; text-align: center; color: #999; font-size: 0.9rem;">
+                <p>&copy; 2025 Guinovo Energy. Tous droits réservés. | <a href="#" style="color: #999; text-decoration: none;">Mentions légales</a> | <a href="#" style="color: #999; text-decoration: none;">Politique de confidentialité</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+     <!-- Extrait modifié de contact.ejs pour le frontend JS -->
+<!-- jQuery (déjà utilisé dans ton site) -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- jQuery Validation Plugin -->
+<script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/localization/messages_fr.min.js"></script>
+<script>
+$(function() {
+  $('#devisForm').validate({
+    rules: {
+      nom_complet: { required: true, minlength: 2 },
+      email: { required: true, email: true },
+      telephone: { required: true },
+      type_solution: { required: true },
+      description_projet: { required: true, minlength: 20 }
+    },
+    messages: {
+      nom_complet: "Nom complet requis",
+      email: "Email valide requis",
+      telephone: "Téléphone requis",
+      type_solution: "Sélectionnez une solution",
+      description_projet: "Description trop courte"
+    },
+submitHandler: function(form) {
+  const $btn = $(form).find('.submit-btn');
+  const orig = $btn.html();
+  $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Envoi...');
+
+  // FORCER urlencoded
+  const data = new URLSearchParams(new FormData(form)).toString();
+
+  fetch('/api/demande-devis', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: data
+  })
+  .then(r => r.json())
+  .then(data => {
+    const $status = $(form).find('.form-status');
+    $status.removeClass('error success').addClass(data.success ? 'success' : 'error').text(data.message).fadeIn();
+    if (data.success) form.reset();
+  })
+  .finally(() => $btn.prop('disabled', false).html(orig));
+}
+  });
+});
+</script>
+<script>
+$(document).ready(function() {
+
+  // === CONFIG GLOBALE jQuery Validation ===
+  $.validator.setDefaults({
+    errorElement: 'span',
+    errorClass: 'error-text',
+    highlight: function(element) {
+      $(element).addClass('error').removeClass('valid');
+    },
+    unhighlight: function(element) {
+      $(element).removeClass('error').addClass('valid');
+    },
+    errorPlacement: function(error, element) {
+      error.insertAfter(element).addClass('mt-1 text-sm');
+    }
+  });
+
+  function submitFormAjax(form, endpoint) {
+    const $form = $(form);
+    const $btn = $form.find('.submit-btn');
+    const $status = $form.find('.form-status');
+    const originalHtml = $btn.html();
+
+    // UI: envoi en cours
+    $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Envoi...');
+    $status.hide();
+
+    const formData = new FormData(form);
+
+    fetch(endpoint, {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => {
+      if (!response.ok) throw new Error('Erreur serveur');
+      return response.json();
+    })
+    .then(data => {
+      showStatus($status, data.message || 'Envoyé avec succès !', 'success');
+      $form[0].reset();
+      $form.find('input, textarea, select').removeClass('valid error');
+    })
+    .catch(err => {
+      console.error('Erreur soumission:', err);
+      showStatus($status, err.message || 'Une erreur est survenue.', 'error');
+    })
+    .finally(() => {
+      $btn.prop('disabled', false).html(originalHtml);
+    });
+  }
+
+  function showStatus($el, msg, type) {
+    $el.removeClass('success error').addClass(type).text(msg).fadeIn();
+    setTimeout(() => $el.fadeOut(), 5000);
+  }
+});
+</script>
+<script>
+$(function() {
+  $('#contactForm').validate({
+    rules: {
+      nom: { required: true, minlength: 2 },
+      email: { required: true, email: true },
+      sujet: { required: true },
+      message: { required: true, minlength: 10 }
+    },
+    messages: {
+      nom: "Votre nom est requis",
+      email: "Email valide requis",
+      sujet: "Sélectionnez un sujet",
+      message: "Message trop court (min. 10 caractères)"
+    },
+    submitHandler: function(form) {
+      const $btn = $(form).find('.submit-btn');
+      const orig = $btn.html();
+      $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Envoi...');
+
+      const data = new URLSearchParams(new FormData(form)).toString();
+
+      fetch('/api/message-contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: data
+      })
+      .then(r => r.json())
+      .then(data => {
+        const $status = $(form).find('.form-status');
+        $status.removeClass('error success')
+               .addClass(data.success ? 'success' : 'error')
+               .text(data.message)
+               .fadeIn();
+        if (data.success) form.reset();
+      })
+      .catch(() => {
+        $(form).find('.form-status')
+          .removeClass('success').addClass('error')
+          .text('Erreur réseau').fadeIn();
+      })
+      .finally(() => $btn.prop('disabled', false).html(orig));
+    }
+  });
+});
+</script>
+
+<script>
+$(function() {
+  $('#partenariatForm').validate({
+    rules: {
+      nom_contact: { required: true, minlength: 3 },
+      poste: { required: true },
+      email: { required: true, email: true },
+      telephone: { required: true },
+      nom_entreprise: { required: true },
+      domaine_activite: { required: true },
+      type_partenariat: { required: true },
+      description_proposition: { required: true, minlength: 30 }
+    },
+    messages: {
+      nom_contact: "Nom complet requis",
+      poste: "Fonction requise",
+      email: "Email professionnel valide requis",
+      telephone: "Téléphone requis",
+      nom_entreprise: "Nom de l’entreprise requis",
+      domaine_activite: "Sélectionnez un secteur",
+      type_partenariat: "Sélectionnez un type de partenariat",
+      description_proposition: "Description trop courte (min. 30 caractères)"
+    },
+    submitHandler: function(form) {
+      const $btn = $(form).find('.submit-btn');
+      const orig = $btn.html();
+      $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Envoi...');
+
+      const data = new URLSearchParams(new FormData(form)).toString();
+
+      fetch('/api/demande-partenariat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: data
+      })
+      .then(r => r.json())
+      .then(data => {
+        const $status = $(form).find('.form-status');
+        $status.removeClass('error success')
+               .addClass(data.success ? 'success' : 'error')
+               .text(data.message)
+               .fadeIn();
+        if (data.success) form.reset();
+      })
+      .catch(() => {
+        $(form).find('.form-status')
+          .removeClass('success').addClass('error')
+          .text('Erreur réseau').fadeIn();
+      })
+      .finally(() => $btn.prop('disabled', false).html(orig));
+    }
+  });
+});
+</script>
+<script>
+    // ... (le reste du code existant reste inchangé)
+
+    // Gestion des formulaires
+    class FormHandler {
+        constructor() {
+            this.forms = document.querySelectorAll('.contact-form');
+            this.init();
+        }
+
+        init() {
+            this.forms.forEach(form => {
+                form.addEventListener('submit', (e) => this.handleSubmit(e));
+            });
+        }
+
+        async handleSubmit(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formId = form.id;
+            const submitBtn = form.querySelector('.submit-btn');
+            const status = form.querySelector('.form-status');
+            const originalText = submitBtn.innerHTML;
+
+            // Validation des champs requis
+            if (!this.validateForm(form)) {
+                this.showStatus(status, 'Veuillez remplir tous les champs requis.', 'error');
+                return;
+            }
+
+            // Validation email
+            const emailInput = form.querySelector('input[type="email"]');
+            if (emailInput && !this.validateEmail(emailInput.value)) {
+                this.showStatus(status, 'Veuillez entrer une adresse email valide.', 'error');
+                return;
+            }
+
+            // Validation téléphone (optionnel, mais si présent, vérifier format)
+            const phoneInput = form.querySelector('input[type="tel"]');
+            if (phoneInput && phoneInput.value && !this.validatePhone(phoneInput.value)) {
+                this.showStatus(status, 'Veuillez entrer un numéro de téléphone valide.', 'error');
+                return;
+            }
+
+            // Désactiver le bouton
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
+
+            try {
+                const formData = new FormData(form);
+                let endpoint = '';
+
+                // Déterminer l'endpoint en fonction du formulaire
+                switch (formId) {
+                    case 'devisForm':
+                        endpoint = '/api/demande-devis';
+                        break;
+                    case 'partenariatForm':
+                        endpoint = '/api/demande-partenariat';
+                        break;
+                    case 'contactForm':
+                        endpoint = '/api/message-contact';
+                        break;
+                    default:
+                        throw new Error('Formulaire inconnu');
+                }
+
+                console.log(`Soumission du formulaire ${formId} vers ${endpoint}`);
+
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || 'Erreur serveur');
+                }
+
+                this.showStatus(status, data.message || 'Votre demande a été envoyée avec succès !', 'success');
+                form.reset();
+
+                // Redirection ou autre action si nécessaire
+                setTimeout(() => {
+                    window.location.reload();
+                }, 3000);
+
+            } catch (error) {
+                console.error(`Erreur lors de la soumission du formulaire ${formId}:`, error.message);
+                this.showStatus(status, error.message || 'Une erreur est survenue. Veuillez réessayer.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }
+        }
+
+        validateForm(form) {
+            let valid = true;
+            form.querySelectorAll('[required]').forEach(input => {
+                if (!input.value.trim()) {
+                    valid = false;
+                    input.classList.add('error');
+                } else {
+                    input.classList.remove('error');
+                }
+            });
+            return valid;
+        }
+
+        validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        validatePhone(phone) {
+            const re = /^\+?[1-9]\d{1,14}$/;
+            return re.test(phone);
+        }
+
+        showStatus(element, message, type) {
+            if (!element) return;
+            element.textContent = message;
+            element.className = `form-status ${type}`;
+            element.style.display = 'block';
+            setTimeout(() => {
+                element.style.display = 'none';
+            }, 5000);
+        }
+    }
+
+    // ... (le reste du code existant reste inchangé)
+</script>
+    <script>
+
+        // Configuration
+        const CONFIG = {
+            animations: {
+                duration: 300,
+                easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+            }
+        };
+
+        // Gestion des onglets de formulaires
+        class FormTabs {
+            constructor() {
+                this.tabs = document.querySelectorAll('.tab-btn');
+                this.contents = document.querySelectorAll('.form-content');
+                this.init();
+            }
+
+            init() {
+                this.tabs.forEach(tab => {
+                    tab.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        this.switchTab(tab.dataset.tab);
+                    });
+                });
+            }
+
+            switchTab(tabId) {
+                // Désactiver tous les onglets et contenus
+                this.tabs.forEach(tab => tab.classList.remove('active'));
+                this.contents.forEach(content => content.classList.remove('active'));
+
+                // Activer l'onglet et le contenu sélectionnés
+                const activeTab = document.querySelector(`[data-tab="${tabId}"]`);
+                const activeContent = document.getElementById(`${tabId}-form`);
+
+                if (activeTab && activeContent) {
+                    activeTab.classList.add('active');
+                    activeContent.classList.add('active');
+                }
+            }
+        }
+        // Gestion du header au scroll
+        class HeaderScroll {
+            constructor() {
+                this.header = document.getElementById('header');
+                this.init();
+            }
+
+            init() {
+                window.addEventListener('scroll', () => {
+                    const scrollY = window.pageYOffset;
+                    
+                    if (scrollY > 50) {
+                        this.header.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+                        this.header.style.boxShadow = 'var(--shadow-medium)';
+                    } else {
+                        this.header.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                        this.header.style.boxShadow = 'var(--shadow-light)';
+                    }
+                });
+            }
+        }
+
+        // Animations au scroll
+        class ScrollAnimations {
+            constructor() {
+                this.elements = document.querySelectorAll('.animate-on-scroll');
+                this.init();
+            }
+
+            init() {
+                if ('IntersectionObserver' in window) {
+                    this.observer = new IntersectionObserver(
+                        (entries) => this.handleIntersection(entries),
+                        {
+                            threshold: 0.1,
+                            rootMargin: '0px 0px -50px 0px'
+                        }
+                    );
+
+                    this.elements.forEach(el => {
+                        this.observer.observe(el);
+                    });
+                }
+            }
+
+            handleIntersection(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                        this.observer.unobserve(entry.target);
+                    }
+                });
+            }
+        }
+
+        // Menu mobile
+        class MobileMenu {
+            constructor() {
+                this.btn = document.getElementById('mobileMenuBtn');
+                this.isOpen = false;
+                
+                if (this.btn) {
+                    this.init();
+                }
+            }
+
+            init() {
+                this.btn.addEventListener('click', () => {
+                    this.toggle();
+                });
+            }
+
+            toggle() {
+                this.isOpen = !this.isOpen;
+                this.btn.classList.toggle('active');
+                // Ici vous ajouteriez la logique du menu mobile
+            }
+        }
+
+        // Initialisation de l'application
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialiser tous les composants
+            new FormTabs();
+            new FormHandler();
+            new HeaderScroll();
+            new ScrollAnimations();
+            new MobileMenu();
+
+            console.log('✅ Page Contact Guinovo Energy chargée avec succès');
+        });
+
+        // Gestion des liens smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerHeight = document.getElementById('header').offsetHeight;
+                    const targetPosition = target.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

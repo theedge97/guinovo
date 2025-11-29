@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos - Guinovo Energy | Leader des Solutions Énergétiques en Guinée</title>
+    <meta name="description" content="Découvrez Guinovo Energy, pionnier des solutions énergétiques intelligentes en Guinée. Notre mission, vision, valeurs et gouvernance pour un avenir énergétique durable en Afrique.">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* ===== VARIABLES CSS ===== */
+        :root {
+            --green-energy: #1B6A31;
+            --blue-trust: #276DB1;
+            --yellow-accent: #EBC90F;
+            --gray-tech: #8D8E8D;
+            --white: #FFFFFF;
+            --light-gray: #F8F9FA;
+            --dark: #333333;
+            --shadow-light: 0 2px 10px rgba(0,0,0,0.1);
+            --shadow-medium: 0 10px 30px rgba(0,0,0,0.15);
+            --shadow-heavy: 0 20px 40px rgba(0,0,0,0.2);
+            --border-radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 30px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translate3d(-40px, 0, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translate3d(40px, 0, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes energyFlow {
+            0% { transform: translateX(-100%); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(100%); opacity: 0; }
+        }
+
+        /* ===== UTILITAIRES ===== */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-light);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header.scrolled {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+            position: relative;
+        }
+
+        /* Logo */
+        .logo-container {
+            flex-shrink: 0;
+            z-index: 1001;
+        }
+
+        .logo-svg {
+            height: 45px;
+            width: auto;
+            transition: var(--transition);
+        }
+
+        .logo-svg:hover {
+            transform: scale(1.05);
+        }
+
+        /* Navigation Desktop */
+        .nav-menu {
+            display: none;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-menu li {
+            margin: 0;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 10px 16px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 15px;
+            border-radius: 6px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a:focus,
+        .nav-menu a.active {
+            color: var(--green-energy);
+            background-color: rgba(27, 106, 49, 0.08);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: var(--green-energy);
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a:focus::after,
+        .nav-menu a.active::after {
+            width: 80%;
+        }
+
+        /* Menu Mobile */
+        .mobile-menu-btn {
+            display: flex;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 6px;
+            transition: var(--transition);
+            z-index: 1001;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+        }
+
+        .mobile-menu-btn:hover {
+            background-color: rgba(27, 106, 49, 0.1);
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 24px;
+            height: 3px;
+            background-color: var(--green-energy);
+            border-radius: 2px;
+            transition: var(--transition);
+            transform-origin: center;
+        }
+
+        .mobile-menu-btn span:not(:last-child) {
+            margin-bottom: 4px;
+        }
+
+        .mobile-menu-btn.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .mobile-menu-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-btn.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Menu Mobile Overlay */
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            max-height: calc(100vh - 70px);
+            background-color: var(--white);
+            box-shadow: var(--shadow-heavy);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px);
+            transition: all 0.3s ease-in-out;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .mobile-menu-content {
+            padding: 20px;
+        }
+
+        .mobile-nav-menu {
+            list-style: none;
+            margin: 0 0 30px 0;
+            padding: 0;
+        }
+
+        .mobile-nav-menu li {
+            margin-bottom: 4px;
+        }
+
+        .mobile-nav-menu a {
+            display: block;
+            padding: 16px 20px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 16px;
+            border-radius: 8px;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+
+        .mobile-nav-menu a:hover,
+        .mobile-nav-menu a:focus,
+        .mobile-nav-menu a.active {
+            color: var(--green-energy);
+            background-color: rgba(27, 106, 49, 0.08);
+            border-left-color: var(--green-energy);
+        }
+
+        /* Sélecteur de langue Desktop */
+        .desktop-language {
+            display: none;
+            gap: 8px;
+        }
+
+        /* Sélecteur de langue Mobile */
+        .mobile-language {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .lang-btn {
+            padding: 10px 16px;
+            border: 1px solid var(--gray-tech);
+            background: transparent;
+            color: var(--gray-tech);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .lang-btn.active,
+        .lang-btn:hover {
+            background: var(--green-energy);
+            color: var(--white);
+            border-color: var(--green-energy);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            min-height: 60vh;
+            background: linear-gradient(135deg, var(--green-energy) 0%, var(--blue-trust) 100%);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(235, 201, 15, 0.1) 0%, transparent 50%);
+            animation: float 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -50%;
+            width: 200%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            animation: energyFlow 20s linear infinite;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .hero-tagline {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            font-weight: 300;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            animation: slideInLeft 0.8s ease-out 0.2s both;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .breadcrumb a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--yellow-accent);
+        }
+
+        .breadcrumb span {
+            color: var(--yellow-accent);
+            font-weight: 600;
+        }
+
+        /* ===== SECTIONS COMMUNES ===== */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 700;
+            color: var(--green-energy);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--gray-tech);
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== MISSION SECTION ===== */
+        .mission {
+            background: var(--white);
+            position: relative;
+        }
+
+        .mission::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(45deg, rgba(27, 106, 49, 0.02) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(39, 109, 177, 0.02) 25%, transparent 25%);
+            background-size: 60px 60px;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .mission-grid {
+            display: grid;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .mission-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--green-energy), var(--blue-trust), var(--yellow-accent));
+        }
+
+        .mission-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .mission-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            background: linear-gradient(135deg, var(--green-energy), var(--blue-trust));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .mission-card:hover .mission-icon {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(27, 106, 49, 0.3);
+        }
+
+        .mission-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--green-energy);
+            margin-bottom: 20px;
+        }
+
+        .mission-card p {
+            color: var(--gray-tech);
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        /* ===== VALUES SECTION ===== */
+        .values {
+            background: var(--light-gray);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .values::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(27, 106, 49, 0.03) 0%, transparent 60%),
+                radial-gradient(circle at 90% 80%, rgba(39, 109, 177, 0.03) 0%, transparent 60%);
+        }
+
+        .values-grid {
+            display: grid;
+            gap: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .value-item {
+            background: var(--white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--yellow-accent);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .value-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .value-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .value-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            background: var(--yellow-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .value-item:hover .value-icon {
+            transform: scale(1.1);
+        }
+
+        .value-item h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--green-energy);
+            margin-bottom: 12px;
+        }
+
+        .value-item p {
+            color: var(--gray-tech);
+            line-height: 1.6;
+        }
+
+        /* ===== GOVERNANCE SECTION ===== */
+        .governance {
+            background: var(--white);
+            position: relative;
+        }
+
+        .governance-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .governance-intro {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--gray-tech);
+            margin-bottom: 50px;
+        }
+
+        .governance-structure {
+            display: grid;
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .governance-item {
+            background: linear-gradient(135deg, var(--light-gray), var(--white));
+            border: 1px solid rgba(27, 106, 49, 0.1);
+            border-radius: var(--border-radius);
+            padding: 40px 30px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .governance-item:hover {
+            border-color: var(--green-energy);
+            box-shadow: var(--shadow-light);
+        }
+
+        .governance-item h4 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--green-energy);
+            margin-bottom: 15px;
+        }
+
+        .governance-item p {
+            color: var(--gray-tech);
+            line-height: 1.6;
+        }
+
+        /* ===== STATS SECTION ===== */
+        .stats {
+            background: linear-gradient(135deg, var(--blue-trust) 0%, var(--green-energy) 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 2px,
+                rgba(255, 255, 255, 0.03) 2px,
+                rgba(255, 255, 255, 0.03) 4px
+            );
+            animation: float 12s ease-in-out infinite;
+        }
+
+        .stats-grid {
+            display: grid;
+            gap: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--yellow-accent);
+            display: block;
+            margin-bottom: 10px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--yellow-accent);
+            margin-bottom: 20px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            line-height: 1.8;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--yellow-accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: var(--green-energy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--yellow-accent);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #555;
+            padding-top: 30px;
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* ===== WHATSAPP BUTTON ===== */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--white);
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: var(--transition);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            animation: none;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        /* ===== DECORATIVE ELEMENTS ===== */
+        .decorative-element {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.1;
+        }
+
+        .deco-gear {
+            top: 20%;
+            right: 10%;
+            font-size: 3rem;
+            color: var(--yellow-accent);
+            animation: rotate 20s linear infinite;
+        }
+
+        .deco-lightbulb {
+            bottom: 30%;
+            left: 5%;
+            font-size: 2.5rem;
+            color: var(--green-energy);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .deco-chart {
+            top: 60%;
+            right: 8%;
+            font-size: 2rem;
+            color: var(--blue-trust);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 767px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .hero {
+                padding: 100px 0 60px;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .whatsapp-btn {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .desktop-language {
+                display: none;
+            }
+
+            .mission-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .governance-structure {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .nav-container {
+                height: 80px;
+            }
+
+            .mobile-menu-btn {
+                display: none;
+            }
+
+            .nav-menu {
+                display: flex;
+            }
+
+            .desktop-language {
+                display: flex;
+            }
+
+            .hero {
+                padding: 140px 0 100px;
+            }
+
+            .mission-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .governance-structure {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (min-width: 992px) {
+            .values-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .container {
+                padding: 0 30px;
+            }
+
+            .section {
+                padding: 100px 0;
+            }
+        }
+
+        /* Animation classes for scroll triggers */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gpu-accelerated {
+            transform: translateZ(0);
+            backface-visibility: hidden;
+            perspective: 1000px;
+        }
+
+        .ripple {
+            position: absolute !important;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(0);
+            animation: rippleEffect 0.6s linear;
+            pointer-events: none;
+        }
+        
+        @keyframes rippleEffect {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav-container">
+                <!-- Logo -->
+                <div class="logo-container">
+                    <a href="index.html">
+                        <svg class="logo-svg" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+                            <g>
+                                <circle cx="25" cy="30" r="20" fill="#1B6A31"/>
+                                <path d="M15 25 L35 25 L35 30 L20 30" fill="white"/>
+                                <circle cx="50" cy="30" r="20" fill="#276DB1"/>
+                                <path d="M40 20 L60 20 L60 25 L45 25 L45 35 L60 35 L60 40 L40 40 Z" fill="white"/>
+                                <path d="M50 25 L55 25 L55 35" stroke="#EBC90F" stroke-width="2" fill="none"/>
+                            </g>
+                            <text x="80" y="25" font-family="Montserrat" font-size="16" font-weight="400" fill="#8D8E8D">Guinovo</text>
+                            <text x="80" y="45" font-family="Montserrat" font-size="16" font-weight="600" fill="#EBC90F">energy</text>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Navigation Desktop -->
+                <ul class="nav-menu">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="about.html" class="active">À propos</a></li>
+                    <li><a href="solutions.html">Solutions</a></li>
+                    <li><a href="projects.html">Projets</a></li>
+                    <li><a href="news.html">Actualités</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+
+                <!-- Sélecteur de langue Desktop -->
+                <div class="desktop-language">
+                    <a href="/fr/about" class="lang-btn active">FR</a>
+                    <a href="/en/about" class="lang-btn">EN</a>
+                </div>
+
+                <!-- Menu Mobile Button -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu de navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <ul class="mobile-nav-menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="about.html" class="active">À propos</a></li>
+                <li><a href="solutions.html">Solutions</a></li>
+                <li><a href="projects.html">Projets</a></li>
+                <li><a href="news.html">Actualités</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="mobile-language">
+                <a href="/fr/about" class="lang-btn active">FR</a>
+                <a href="/en/about" class="lang-btn">EN</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- Éléments décoratifs -->
+        <div class="decorative-element deco-gear">
+            <i class="fas fa-cog"></i>
+        </div>
+        <div class="decorative-element deco-lightbulb">
+            <i class="fas fa-lightbulb"></i>
+        </div>
+        <div class="decorative-element deco-chart">
+            <i class="fas fa-chart-line"></i>
+        </div>
+
+        <div class="container">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1>À Propos de Guinovo Energy</h1>
+                    <p class="hero-tagline">Pionniers de l'Énergie Intelligente en Afrique</p>
+                    <nav class="breadcrumb">
+                        <a href="index.html">Accueil</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>À propos</span>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission, Vision, Valeurs -->
+    <section class="section mission">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2 class="section-title">Notre Raison d'Être</h2>
+                <p class="section-subtitle">
+                    Découvrez la mission qui nous anime, la vision qui nous guide et les valeurs qui fondent notre engagement envers l'avenir énergétique de l'Afrique.
+                </p>
+            </div>
+
+            <div class="mission-grid">
+                <div class="mission-card animate-on-scroll gpu-accelerated">
+                    <div class="mission-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Notre Mission</h3>
+                    <p>
+                        Révolutionner la gestion énergétique en Guinée et en Afrique grâce à des technologies innovantes et des solutions intelligentes qui optimisent la distribution, la consommation et la production d'électricité pour un développement durable et inclusif.
+                    </p>
+                </div>
+
+                <div class="mission-card animate-on-scroll gpu-accelerated">
+                    <div class="mission-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Notre Vision</h3>
+                    <p>
+                        Devenir le leader africain des solutions énergétiques intelligentes en 2030, en démocratisant l'accès à une énergie fiable, durable et abordable pour tous, tout en contribuant activement à la transition énergétique du continent.
+                    </p>
+                </div>
+
+                <div class="mission-card animate-on-scroll gpu-accelerated">
+                    <div class="mission-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Notre Engagement</h3>
+                    <p>
+                        Nous nous engageons à fournir des solutions énergétiques de haute qualité, à former les talents locaux, à respecter l'environnement et à créer de la valeur partagée avec toutes nos parties prenantes dans une démarche transparente et éthique.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Valeurs -->
+    <section class="section values">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2 class="section-title">Nos Valeurs Fondamentales</h2>
+                <p class="section-subtitle">
+                    Les principes qui guident chacune de nos actions et décisions dans notre quête d'excellence énergétique
+                </p>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-item animate-on-scroll">
+                    <div class="value-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h4>Innovation</h4>
+                    <p>Nous repoussons constamment les limites technologiques pour proposer des solutions avant-gardistes adaptées aux défis énergétiques africains.</p>
+                </div>
+
+                <div class="value-item animate-on-scroll">
+                    <div class="value-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4>Fiabilité</h4>
+                    <p>Notre engagement envers la qualité et la robustesse de nos solutions garantit la continuité énergétique de nos clients.</p>
+                </div>
+
+                <div class="value-item animate-on-scroll">
+                    <div class="value-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h4>Durabilité</h4>
+                    <p>Nous privilégions les solutions respectueuses de l'environnement pour préserver notre planète pour les générations futures.</p>
+                </div>
+
+                <div class="value-item animate-on-scroll">
+                    <div class="value-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>Inclusion</h4>
+                    <p>Nous œuvrons pour démocratiser l'accès à l'énergie et créer des opportunités pour toutes les communautés africaines.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistiques -->
+    <section class="section stats">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2 class="section-title" style="color: white;">Guinovo Energy en Chiffres</h2>
+                <p class="section-subtitle" style="color: rgba(255,255,255,0.9);">
+                    Notre impact et notre croissance témoignent de notre engagement envers l'excellence
+                </p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item animate-on-scroll">
+                    <span class="stat-number">2025</span>
+                    <div class="stat-label">Année de Création</div>
+                </div>
+
+                <div class="stat-item animate-on-scroll">
+                    <span class="stat-number">100%</span>
+                    <div class="stat-label">Solutions Intelligentes</div>
+                </div>
+
+                <div class="stat-item animate-on-scroll">
+                    <span class="stat-number">24/7</span>
+                    <div class="stat-label">Support Client</div>
+                </div>
+
+                <div class="stat-item animate-on-scroll">
+                    <span class="stat-number">∞</span>
+                    <div class="stat-label">Ambition Africaine</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gouvernance -->
+    <section class="section governance">
+        <div class="container">
+            <div class="governance-content animate-on-scroll">
+                <h2 class="section-title">Gouvernance & Expertise</h2>
+                <p class="governance-intro">
+                    Guinovo Energy s'appuie sur une gouvernance solide et transparente, combinant expertise technique, vision stratégique et engagement éthique. Notre structure organisationnelle favorise l'innovation, l'agilité et la prise de décision éclairée pour répondre aux défis énergétiques contemporains.
+                </p>
+
+                <div class="governance-structure">
+                    <div class="governance-item animate-on-scroll">
+                        <h4>Direction Stratégique</h4>
+                        <p>
+                            Notre équipe dirigeante combine une expertise technique approfondie dans le secteur énergétique avec une vision stratégique tournée vers l'avenir. Elle pilote la croissance de l'entreprise tout en maintenant nos standards d'excellence et d'innovation.
+                        </p>
+                    </div>
+
+                    <div class="governance-item animate-on-scroll">
+                        <h4>Conseil Consultatif</h4>
+                        <p>
+                            Composé d'experts reconnus du secteur énergétique africain et international, notre conseil consultatif nous accompagne dans nos décisions stratégiques et nous aide à anticiper les évolutions du marché et des technologies.
+                        </p>
+                    </div>
+
+                    <div class="governance-item animate-on-scroll">
+                        <h4>Équipe Technique</h4>
+                        <p>
+                            Nos ingénieurs et techniciens spécialisés en systèmes électriques intelligents, énergies renouvelables et technologies de l'information constituent le cœur de notre capacité d'innovation et de livraison de solutions de qualité.
+                        </p>
+                    </div>
+
+                    <div class="governance-item animate-on-scroll">
+                        <h4>Partenariats Stratégiques</h4>
+                        <p>
+                            Nous cultivons des alliances avec des acteurs clés du secteur énergétique, des institutions financières et des organismes de recherche pour renforcer notre offre et accélérer notre développement en Afrique.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Guinovo Energy</h3>
+                    <p>Pionnier des solutions énergétiques intelligentes en Guinée, nous révolutionnons la gestion de l'électricité avec innovation, fiabilité et durabilité pour un avenir énergétique prospère en Afrique.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Nos Solutions</h3>
+                    <p><a href="solutions.html#smart-meters">Compteurs Intelligents</a></p>
+                    <p><a href="solutions.html#mini-centrals">Mini-Centrales</a></p>
+                    <p><a href="solutions.html#distribution">Distribution & Négoce</a></p>
+                    <p><a href="solutions.html#services">Services d'Ingénierie</a></p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Entreprise</h3>
+                    <p><a href="about.html">À propos</a></p>
+                    <p><a href="projects.html">Nos projets</a></p>
+                    <p><a href="news.html">Actualités</a></p>
+                    <p><a href="contact.html">Contact</a></p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Conakry, Guinée</p>
+                    <p><i class="fas fa-phone"></i> +224 123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> contact@guinovo-energy.com</p>
+                    <p><i class="fab fa-whatsapp"></i> WhatsApp Business</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Guinovo Energy. Tous droits réservés. | <a href="legal.html">Mentions légales</a> | <a href="privacy.html">Politique de confidentialité</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/+224123456789" class="whatsapp-btn" target="_blank" aria-label="Contactez-nous sur WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // Configuration et variables globales
+        const CONFIG = {
+            breakpoints: {
+                mobile: 768,
+                tablet: 992,
+                desktop: 1200
+            },
+            animations: {
+                duration: 300,
+                easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
+            }
+        };
+
+        // Utilitaires
+        const Utils = {
+            debounce: (func, wait) => {
+                let timeout;
+                return function executedFunction(...args) {
+                    const later = () => {
+                        clearTimeout(timeout);
+                        func(...args);
+                    };
+                    clearTimeout(timeout);
+                    timeout = setTimeout(later, wait);
+                };
+            },
+
+            throttle: (func, limit) => {
+                let inThrottle;
+                return function() {
+                    const args = arguments;
+                    const context = this;
+                    if (!inThrottle) {
+                        func.apply(context, args);
+                        inThrottle = true;
+                        setTimeout(() => inThrottle = false, limit);
+                    }
+                };
+            },
+
+            isMobile: () => window.innerWidth < CONFIG.breakpoints.mobile
+        };
+
+        // Gestion du menu mobile
+        class MobileMenu {
+            constructor() {
+                this.btn = document.getElementById('mobileMenuBtn');
+                this.menu = document.getElementById('mobileMenu');
+                this.overlay = document.getElementById('mobileMenuOverlay');
+                this.isOpen = false;
+                
+                if (this.btn && this.menu && this.overlay) {
+                    this.links = this.menu.querySelectorAll('a');
+                    this.init();
+                }
+            }
+
+            init() {
+                this.btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.toggle();
+                });
+
+                this.overlay.addEventListener('click', () => {
+                    this.close();
+                });
+                
+                this.links.forEach(link => {
+                    link.addEventListener('click', () => {
+                        this.close();
+                    });
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && this.isOpen) {
+                        this.close();
+                    }
+                });
+            }
+
+            toggle() {
+                this.isOpen ? this.close() : this.open();
+            }
+
+            open() {
+                this.isOpen = true;
+                this.btn.classList.add('active');
+                this.menu.classList.add('active');
+                this.overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            close() {
+                this.isOpen = false;
+                this.btn.classList.remove('active');
+                this.menu.classList.remove('active');
+                this.overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Gestion du header au scroll
+        class HeaderScroll {
+            constructor() {
+                this.header = document.getElementById('header');
+                this.lastScrollY = 0;
+                this.ticking = false;
+                
+                this.init();
+            }
+
+            init() {
+                window.addEventListener('scroll', () => this.requestTick());
+            }
+
+            requestTick() {
+                if (!this.ticking) {
+                    requestAnimationFrame(() => this.update());
+                    this.ticking = true;
+                }
+            }
+
+            update() {
+                const scrollY = window.pageYOffset;
+                
+                if (scrollY > 50) {
+                    this.header.classList.add('scrolled');
+                } else {
+                    this.header.classList.remove('scrolled');
+                }
+
+                if (Utils.isMobile()) {
+                    if (scrollY > this.lastScrollY && scrollY > 100) {
+                        this.header.style.transform = 'translateY(-100%)';
+                    } else {
+                        this.header.style.transform = 'translateY(0)';
+                    }
+                }
+
+                this.lastScrollY = scrollY;
+                this.ticking = false;
+            }
+        }
+
+        // Smooth scrolling pour les ancres
+        class SmoothScroll {
+            constructor() {
+                this.init();
+            }
+
+            init() {
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        
+                        const targetId = anchor.getAttribute('href');
+                        const target = document.querySelector(targetId);
+                        
+                        if (target) {
+                            const headerHeight = document.getElementById('header').offsetHeight;
+                            const targetPosition = target.offsetTop - headerHeight;
+                            
+                            window.scrollTo({
+                                top: targetPosition,
+                                behavior: 'smooth'
+                            });
+                        }
+                    });
+                });
+            }
+        }
+
+        // Animations au scroll
+        class ScrollAnimations {
+            constructor() {
+                this.elements = document.querySelectorAll('.animate-on-scroll');
+                this.observer = null;
+                
+                this.init();
+            }
+
+            init() {
+                if ('IntersectionObserver' in window) {
+                    this.observer = new IntersectionObserver(
+                        (entries) => this.handleIntersection(entries),
+                        {
+                            threshold: 0.1,
+                            rootMargin: '0px 0px -50px 0px'
+                        }
+                    );
+
+                    this.elements.forEach(el => {
+                        this.observer.observe(el);
+                    });
+                }
+            }
+
+            handleIntersection(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                        this.observer.unobserve(entry.target);
+                    }
+                });
+            }
+        }
+
+        // Animation des compteurs
+        class CounterAnimation {
+            constructor() {
+                this.counters = document.querySelectorAll('.stat-number');
+                this.init();
+            }
+
+            init() {
+                if ('IntersectionObserver' in window) {
+                    const observer = new IntersectionObserver(
+                        (entries) => {
+                            entries.forEach(entry => {
+                                if (entry.isIntersecting) {
+                                    this.animateCounter(entry.target);
+                                    observer.unobserve(entry.target);
+                                }
+                            });
+                        },
+                        { threshold: 0.7 }
+                    );
+
+                    this.counters.forEach(counter => {
+                        observer.observe(counter);
+                    });
+                }
+            }
+
+            animateCounter(element) {
+                const text = element.textContent;
+                
+                // Gestion spéciale pour les cas non-numériques
+                if (text === '∞' || text === '24/7' || text.includes('%')) {
+                    element.style.animationDelay = Math.random() * 0.5 + 's';
+                    return;
+                }
+
+                const finalValue = parseInt(text);
+                if (isNaN(finalValue)) return;
+
+                let currentValue = 0;
+                const increment = finalValue / 50;
+                const timer = setInterval(() => {
+                    currentValue += increment;
+                    if (currentValue >= finalValue) {
+                        element.textContent = finalValue;
+                        clearInterval(timer);
+                    } else {
+                        element.textContent = Math.floor(currentValue);
+                    }
+                }, 40);
+            }
+        }
+
+        // Initialisation de l'application
+        class App {
+            constructor() {
+                this.components = [];
+            }
+
+            init() {
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', () => this.bootstrap());
+                } else {
+                    this.bootstrap();
+                }
+            }
+
+            bootstrap() {
+                this.components = [
+                    new MobileMenu(),
+                    new HeaderScroll(),
+                    new SmoothScroll(),
+                    new ScrollAnimations(),
+                    new CounterAnimation()
+                ];
+
+                setTimeout(() => {
+                    document.body.classList.add('loaded');
+                }, 100);
+
+                console.log('✅ Guinovo Energy - Page À propos chargée avec succès');
+            }
+        }
+
+        // Démarrer l'application
+        const app = new App();
+        app.init();
+    </script>
+</body>
+</html>

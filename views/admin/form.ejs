@@ -1,0 +1,101 @@
+<div class="row g-3">
+    <div class="col-md-8">
+        <label class="form-label">Titre <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" name="titre" id="edit-titre" value="<%= projet ? projet.titre : '' %>" required>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label">Type de projet</label>
+        <select class="form-select" name="type_projet" id="edit-type_projet">
+            <option value="smart_meters" <%= projet && projet.type_projet === 'smart_meters' ? 'selected' : '' %>>Smart Meters</option>
+            <option value="mini_centrale" <%= projet && projet.type_projet === 'mini_centrale' ? 'selected' : '' %>>Mini-centrale</option>
+            <option value="distribution" <%= projet && projet.type_projet === 'distribution' ? 'selected' : '' %>>Distribution</option>
+            <option value="ingenierie" <%= projet && projet.type_projet === 'ingenierie' ? 'selected' : '' %>>Ingénierie</option>
+            <option value="autre" <%= projet && projet.type_projet === 'autre' ? 'selected' : '' %>>Autre</option>
+        </select>
+    </div>
+</div>
+
+<div class="row g-3 mt-2">
+    <div class="col-md-6">
+        <label class="form-label">Client <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" name="client" id="edit-client" value="<%= projet ? projet.client : '' %>" required>
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Localisation <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" name="localisation" id="edit-localisation" value="<%= projet ? projet.localisation : '' %>" required>
+    </div>
+</div>
+
+<div class="row g-3 mt-2">
+    <div class="col-md-6">
+        <label class="form-label">Date début</label>
+        <input type="date" class="form-control" name="date_debut" id="edit-date_debut" value="<%= projet && projet.date_debut ? projet.date_debut.split('T')[0] : '' %>">
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Date fin</label>
+        <input type="date" class="form-control" name="date_fin" id="edit-date_fin" value="<%= projet && projet.date_fin ? projet.date_fin.split('T')[0] : '' %>">
+    </div>
+</div>
+
+<div class="row g-3 mt-2">
+    <div class="col-md-6">
+        <label class="form-label">Budget approximatif</label>
+        <select class="form-select" name="budget_range" id="edit-budget_range">
+            <option value="">Non renseigné</option>
+            <option value="moins-50k" <%= projet && projet.budget_range === 'moins-50k' ? 'selected' : '' %>>Moins de 50 000 €</option>
+            <option value="50k-200k" <%= projet && projet.budget_range === '50k-200k' ? 'selected' : '' %>>50 000 - 200 000 €</option>
+            <option value="200k-1m" <%= projet && projet.budget_range === '200k-1m' ? 'selected' : '' %>>200 000 - 1M €</option>
+            <option value="plus-1m" <%= projet && projet.budget_range === 'plus-1m' ? 'selected' : '' %>>Plus de 1M €</option>
+        </select>
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Statut du projet</label>
+        <select class="form-select" name="statut_projet" id="edit-statut_projet">
+            <option value="planifie" <%= projet && projet.statut_projet === 'planifie' ? 'selected' : '' %>>Planifié</option>
+            <option value="en_cours" <%= projet && projet.statut_projet === 'en_cours' ? 'selected' : '' %>>En cours</option>
+            <option value="complete" <%= projet && projet.statut_projet === 'complete' ? 'selected' : '' %>>Complété</option>
+        </select>
+    </div>
+</div>
+
+<div class="row g-3 mt-2">
+    <div class="col-md-6">
+        <label class="form-label">Statut de publication</label>
+        <select class="form-select" name="statut_publication" id="edit-statut_publication">
+            <option value="brouillon" <%= projet && projet.statut_publication === 'brouillon' ? 'selected' : '' %>>Brouillon</option>
+            <option value="publie" <%= projet && projet.statut_publication === 'publie' ? 'selected' : '' %>>Publiée</option>
+        </select>
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">
+            <input type="checkbox" name="afficher_accueil" id="edit-afficher_accueil" <%= projet && projet.afficher_accueil ? 'checked' : '' %>> 
+            Afficher en page d'accueil
+        </label>
+    </div>
+</div>
+
+<div class="mt-3">
+    <label class="form-label">Description courte</label>
+    <textarea class="form-control" name="description_courte" rows="3"><%= projet ? projet.description_courte : '' %></textarea>
+</div>
+
+<div class="mt-3">
+    <label class="form-label">Description complète</label>
+    <textarea class="form-control" name="description" rows="6" required><%= projet ? projet.description : '' %></textarea>
+</div>
+
+<div class="mt-3">
+    <label class="form-label">Image principale</label>
+    <div id="current-image" class="mb-2"></div>
+    <input type="file" class="form-control" name="image_principale" accept="image/*">
+</div>
+
+<div class="mt-3">
+    <label class="form-label">Meta title (SEO)</label>
+    <input type="text" class="form-control" name="meta_title" value="<%= projet ? projet.meta_title : '' %>">
+</div>
+
+<div class="mt-3">
+    <label class="form-label">Meta description (SEO)</label>
+    <textarea class="form-control" name="meta_description" rows="3"><%= projet ? projet.meta_description : '' %></textarea>
+</div>

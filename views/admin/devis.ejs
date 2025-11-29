@@ -1,0 +1,298 @@
+
+<%- include('menue'); -%>
+    <!-- MAIN -->
+    <main>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h4 fw-bold">Demandes de devis</h1>
+        </div>
+
+        <!-- Filtres -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <input type="text" class="form-control" placeholder="Rechercher (nom, email...)" id="searchInput" value="<%= filtres.recherche %>">
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" id="statutFilter">
+                    <option value="">Tous les statuts</option>
+                    <option value="nouveau" <%= filtres.statut === 'nouveau' ? 'selected' : '' %>>Nouveaux</option>
+                    <option value="en_cours" <%= filtres.statut === 'en_cours' ? 'selected' : '' %>>En cours</option>
+                    <option value="traite" <%= filtres.statut === 'traite' ? 'selected' : '' %>>Traités</option>
+                    <option value="accepte" <%= filtres.statut === 'accepte' ? 'selected' : '' %>>Acceptés</option>
+                    <option value="refuse" <%= filtres.statut === 'refuse' ? 'selected' : '' %>>Refusés</option>
+                    <option value="archive" <%= filtres.statut === 'archive' ? 'selected' : '' %>>Archivés</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" id="prioriteFilter">
+                    <option value="">Toutes priorités</option>
+                    <option value="urgente" <%= filtres.priorite === 'urgente' ? 'selected' : '' %>>Urgente</option>
+                    <option value="haute" <%= filtres.priorite === 'haute' ? 'selected' : '' %>>Haute</option>
+                    <option value="normale" <%= filtres.priorite === 'normale' ? 'selected' : '' %>>Normale</option>
+                    <option value="basse" <%= filtres.priorite === 'basse' ? 'selected' : '' %>>Basse</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Tableau -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Liste des demandes (<%= demandes.length %>)</h5>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Référence</th>
+                            <th>Client</th>
+                            <th>Type de solution</th>
+                            <th>Statut</th>
+                            <th>Priorité</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% demandes.forEach(d => { %>
+                        <tr>
+                            <td class="align-middle"><%= d.reference %></td>
+                            <td class="align-middle"><%= d.nom_complet %> (<%= d.email %>)</td>
+                            <td class="align-middle"><%= d.type_solution %></td>
+                            <td class="align-middle">
+                                <span class="status-badge status-<%= d.statut %>"><%= d.statut %></span>
+                            </td>
+                            <td class="align-middle">
+                                <span class="priorite-badge priorite-<%= d.priorite %>"><%= d.priorite %></span>
+                            </td>
+                            <td class="align-middle text-muted small">
+                                <%= new Date(d.date_creation).toLocaleDateString('fr-FR') %>
+                            </td>
+                            <td class="align-middle text-end">
+                                <button class="btn btn-sm btn-outline-primary" onclick='openEditModal(<%= JSON.stringify(d) %>)'>
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick='openDeleteModal(<%= d.id %>, "<%= d.reference %>")'>
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav class="mt-4">
+            <ul class="pagination justify-content-center">
+                <% for(let i = 1; i <= pagination.pages; i++) { %>
+                    <li class="page-item <%= i === pagination.page ? 'active' : '' %>">
+                        <a class="page-link" href="?page=<%= i %>&recherche=<%= filtres.recherche %>&statut=<%= filtres.statut %>&priorite=<%= filtres.priorite %>">
+                            <%= i %>
+                        </a>
+                    </li>
+                <% } %>
+            </ul>
+        </nav>
+    </main>
+
+    <!-- MODAL ÉDITION -->
+    <div class="modal fade" id="editModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <form id="editForm" enctype="multipart/form-data">
+                <input type="hidden" name="_method" value="PUT">
+                <div class="modal-content">
+                    <div class="modal-header" style="background: var(--ge-green); color: white;">
+                        <h5 class="modal-title">Modifier la demande</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Nom complet</label>
+                                <input type="text" class="form-control" id="edit-nom_complet" disabled>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" id="edit-email" disabled>
+                            </div>
+                        </div>
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-6">
+                                <label class="form-label">Téléphone</label>
+                                <input type="text" class="form-control" id="edit-telephone" disabled>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Entreprise</label>
+                                <input type="text" class="form-control" id="edit-entreprise" disabled>
+                            </div>
+                        </div>
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-6">
+                                <label class="form-label">Type de solution</label>
+                                <input type="text" class="form-control" id="edit-type_solution" disabled>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Localisation</label>
+                                <input type="text" class="form-control" id="edit-localisation" disabled>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <label class="form-label">Description du projet</label>
+                            <textarea class="form-control" id="edit-description_projet" rows="4" disabled></textarea>
+                        </div>
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-6">
+                                <label class="form-label">Budget approximatif</label>
+                                <input type="text" class="form-control" id="edit-budget_range" disabled>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Délai souhaité</label>
+                                <input type="text" class="form-control" id="edit-delai_souhaite" disabled>
+                            </div>
+                        </div>
+                        <div class="row g-3 mt-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Statut <span class="text-danger">*</span></label>
+                                <select class="form-select" name="statut" id="edit-statut" required>
+                                    <option value="nouveau">Nouveau</option>
+                                    <option value="en_cours">En cours</option>
+                                    <option value="traite">Traité</option>
+                                    <option value="accepte">Accepté</option>
+                                    <option value="refuse">Refusé</option>
+                                    <option value="archive">Archivé</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Priorité <span class="text-danger">*</span></label>
+                                <select class="form-select" name="priorite" id="edit-priorite" required>
+                                    <option value="basse">Basse</option>
+                                    <option value="normale">Normale</option>
+                                    <option value="haute">Haute</option>
+                                    <option value="urgente">Urgente</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <label class="form-label">Notes internes</label>
+                            <textarea class="form-control" name="notes_internes" id="edit-notes_internes" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                        <button type="submit" class="btn btn-ge">Sauvegarder</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Modales
+        const addModal = new bootstrap.Modal('#addModal');
+        const editModal = new bootstrap.Modal('#editModal');
+        const deleteModal = new bootstrap.Modal('#deleteModal');
+
+        $('#openAddModal').on('click', () => addModal.show());
+
+        function openEditModal(d) {
+            $('#editForm').attr('action', `/admin/demandes/devis/${d.id}/modifier`);
+            $('#edit-nom_complet').val(d.nom_complet);
+            $('#edit-email').val(d.email);
+            $('#edit-telephone').val(d.telephone);
+            $('#edit-entreprise').val(d.entreprise);
+            $('#edit-type_solution').val(d.type_solution);
+            $('#edit-localisation').val(d.localisation);
+            $('#edit-description_projet').val(d.description_projet);
+            $('#edit-budget_range').val(d.budget_range);
+            $('#edit-delai_souhaite').val(d.delai_souhaite);
+            $('#edit-statut').val(d.statut);
+            $('#edit-priorite').val(d.priorite);
+            $('#edit-notes_internes').val(d.notes_internes);
+            editModal.show();
+        }
+
+        function openDeleteModal(id, reference) {
+            $('#deleteForm').attr('action', `/admin/demandes/devis/${id}/supprimer`);
+            $('#delete-title').text(reference);
+            deleteModal.show();
+        }
+
+        // Filtres
+        let timeout;
+        $('#searchInput').on('keyup', function() {
+            clearTimeout(timeout);
+            timeout = setTimeout(() => {
+                const q = $(this).val();
+                const s = $('#statutFilter').val();
+                const p = $('#prioriteFilter').val();
+                window.location = `?recherche=${encodeURIComponent(q)}&statut=${s}&priorite=${p}`;
+            }, 500);
+        });
+        $('#statutFilter').on('change', function() {
+            const q = $('#searchInput').val();
+            const s = $(this).val();
+            const p = $('#prioriteFilter').val();
+            window.location = `?recherche=${encodeURIComponent(q)}&statut=${s}&priorite=${p}`;
+        });
+        $('#prioriteFilter').on('change', function() {
+            const q = $('#searchInput').val();
+            const s = $('#statutFilter').val();
+            const p = $(this).val();
+            window.location = `?recherche=${encodeURIComponent(q)}&statut=${s}&priorite=${p}`;
+        });
+
+        // jQuery Validate + AJAX
+        $(document).ready(function() {
+            $('#editForm').validate({
+                rules: {
+                    statut: { required: true },
+                    priorite: { required: true }
+                },
+                messages: {
+                    statut: "Statut obligatoire",
+                    priorite: "Priorité obligatoire"
+                },
+                submitHandler: form => {
+                    const data = new FormData(form);
+                    data.append('_method', 'PUT');
+                    $.ajax({
+                        url: form.action,
+                        type: 'POST',
+                        data: data,
+                        processData: false,
+                        contentType: false,
+                        success: res => {
+                            alert(res.message);
+                            editModal.hide();
+                            location.reload();
+                        },
+                        error: xhr => alert(xhr.responseJSON?.error || 'Erreur lors de la modification')
+                    });
+                }
+            });
+
+            $('#deleteForm').on('submit', e => {
+                e.preventDefault();
+                const data = new FormData(e.target);
+                data.append('_method', 'DELETE');
+                $.ajax({
+                    url: e.target.action,
+                    type: 'POST',
+                    data: data,
+                    processData: false,
+                    contentType: false,
+                    success: res => {
+                        alert(res.message);
+                        deleteModal.hide();
+                        location.reload();
+                    },
+                    error: () => alert('Erreur lors de la suppression')
+                });
+            });
+        });
+    </script>
+</body>
+</html>

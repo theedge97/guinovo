@@ -1,0 +1,236 @@
+
+
+    <%- include('menue') %>
+
+    <main>
+        <div class="header">
+            <h1>Paramètres du compte</h1>
+            <div class="user-profile">
+                <div class="user-info">
+                    <div class="user-name"><%= admin.prenom %> <%= admin.nom %></div>
+                    <div class="user-role"><%= admin.role %></div>
+                </div>
+                <div class="user-avatar">
+                    <%= (admin.prenom.charAt(0) + admin.nom.charAt(0)).toUpperCase() %>
+                </div>
+            </div>
+        </div>
+
+        <% if (success) { %>
+            <div class="alert alert-success fade-in">
+                <i class="fas fa-check-circle"></i> <%= success %>
+            </div>
+        <% } %>
+        <% if (error) { %>
+            <div class="alert alert-danger fade-in">
+                <i class="fas fa-exclamation-circle"></i> <%= error %>
+            </div>
+        <% } %>
+
+        <div class="grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 28px;">
+            <!-- Formulaire Profil -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Informations personnelles</div>
+                </div>
+                <div class="card-body">
+                    <form action="/admin/parametres/profil" method="POST" enctype="multipart/form-data">
+                        <div class="form-group mb-3">
+                            <label class="form-label">Photo de profil</label>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="user-avatar-large">
+                                    <% if (admin.photo_profil) { %>
+                                        <img src="/uploads/profiles/<%= admin.photo_profil %>" alt="Profil" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover;">
+                                    <% } else { %>
+                                        <%= (admin.prenom.charAt(0) + admin.nom.charAt(0)).toUpperCase() %>
+                                    <% } %>
+                                </div>
+                                <input type="file" name="photo_profil" class="form-control" accept="image/*">
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="form-label">Prénom</label>
+                            <input type="text" name="prenom" class="form-control" value="<%= admin.prenom %>" required>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="form-label">Nom</label>
+                            <input type="text" name="nom" class="form-control" value="<%= admin.nom %>" required>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" class="form-control" value="<%= admin.email %>" required>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="form-label">Téléphone</label>
+                            <input type="text" name="telephone" class="form-control" value="<%= admin.telephone || '' %>" placeholder="+224 ...">
+                        </div>
+
+                        <button type="submit" class="btn-ge mt-3">
+                            <i class="fas fa-save"></i> Mettre à jour le profil
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Formulaire Mot de passe -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Changer le mot de passe</div>
+                </div>
+                <div class="card-body">
+                    <form action="/admin/parametres/mot-de-passe" method="POST">
+                        <div class="form-group mb-3">
+                            <label class="form-label">Mot de passe actuel</label>
+                            <input type="password" name="current_password" class="form-control" required>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="form-label">Nouveau mot de passe</label>
+                            <input type="password" name="new_password" class="form-control" minlength="6" required>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="form-label">Confirmer le nouveau mot de passe</label>
+                            <input type="password" name="confirm_password" class="form-control" minlength="6" required>
+                        </div>
+
+                        <button type="submit" class="btn-ge mt-3">
+                            <i class="fas fa-lock"></i> Changer le mot de passe
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <img src="/assets/logo-guinovo.png" alt="Guinovo Energy">
+            <h3>Guinovo Energy</h3>
+            <p>Guide de l'Identité Visuelle</p>
+        </footer>
+    </main>
+
+    <script>
+$(document).ready(function() {
+
+    // === PRÉVISUALISATION ===
+    $('#photo_profil').on('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = e => {
+                $('#preview-container').html(`<img src="${e.target.result}" id="preview-img" alt="Prévisualisation">`);
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // === FORM PROFIL ===
+    $('#form-profil').validate({
+        rules: {
+            prenom: { required: true, minlength: 2 },
+            nom: { required: true, minlength: 2 },
+            email: { required: true, email: true },
+            telephone: { pattern: /^\+?[0-9\s\-\(\)]+$/ }
+        },
+        messages: {
+            prenom: "Prénom requis",
+            nom: "Nom requis",
+            email: "Email valide requis"
+        },
+        errorElement: 'small',
+        errorClass: 'text-danger',
+        highlight: el => $(el).addClass('is-invalid'),
+        unhighlight: el => $(el).removeClass('is-invalid'),
+
+        // === AJAX ENVOI ===
+        submitHandler: function(form) {
+            const formData = new FormData(form);
+
+            // Ajouter un indicateur
+            const $btn = $(form).find('button[type="submit"]');
+            $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Envoi...');
+
+            $.ajax({
+                url: '/admin/parametres/profil',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(res) {
+                    showMessage(res.success || 'Profil mis à jour !', 'success');
+                    if (res.admin) updateProfilUI(res.admin);
+                },
+                error: function(xhr) {
+                    const err = xhr.responseJSON?.error || 'Erreur serveur';
+                    showMessage(err, 'danger');
+                },
+                complete: function() {
+                    $btn.prop('disabled', false).html('<i class="fas fa-save"></i> Mettre à jour');
+                }
+            });
+        }
+    });
+
+    // === FORM MOT DE PASSE ===
+    $('#form-password').validate({
+        rules: {
+            current_password: "required",
+            new_password: { required: true, minlength: 6 },
+            confirm_password: { required: true, equalTo: "[name='new_password']" }
+        },
+        messages: {
+            current_password: "Mot de passe actuel requis",
+            new_password: "Minimum 6 caractères",
+            confirm_password: "Doit correspondre"
+        },
+        errorElement: 'small',
+        errorClass: 'text-danger',
+        highlight: el => $(el).addClass('is-invalid'),
+        unhighlight: el => $(el).removeClass('is-invalid'),
+
+        submitHandler: function(form) {
+            const $btn = $(form).find('button[type="submit"]');
+            $btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Envoi...');
+
+            $.ajax({
+                url: '/admin/parametres/mot-de-passe',
+                type: 'POST',
+                data: $(form).serialize(),
+                success: function(res) {
+                    showMessage(res.success || 'Mot de passe changé !', 'success');
+                    form.reset();
+                },
+                error: function(xhr) {
+                    showMessage(xhr.responseJSON?.error || 'Erreur', 'danger');
+                },
+                complete: function() {
+                    $btn.prop('disabled', false).html('<i class="fas fa-lock"></i> Changer');
+                }
+            });
+        }
+    });
+
+    function showMessage(msg, type) {
+        $('#messages').html(`
+            <div class="alert alert-${type} alert-dismissible fade show">
+                <i class="fas fa-${type === 'success' ? 'check' : 'exclamation'}-circle"></i> ${msg}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        `);
+        $('html, body').animate({ scrollTop: 0 }, 300);
+    }
+
+    function updateProfilUI(admin) {
+        $('.user-name').text(`${admin.prenom} ${admin.nom}`);
+        if (admin.photo_profil) {
+            $('#preview-img').attr('src', '/uploads/profiles/' + admin.photo_profil + '?t=' + Date.now());
+        }
+    }
+});
+</script>
+</body>
+</html>
